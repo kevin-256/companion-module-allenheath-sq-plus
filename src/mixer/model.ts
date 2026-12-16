@@ -59,6 +59,9 @@ export class Model {
 	/** The number of scenes that can be stored in the mixer. */
 	scenes: number
 
+	/** The number of cues that can be stored in the mixer. */
+	cues: number
+
 	/** Create a representation of a mixer identified by `modelId`. */
 	constructor(modelId: ModelId) {
 		const sqModel = SQModels[modelId]
@@ -81,6 +84,7 @@ export class Model {
 		this.softKeys = sqModel.softKeyCount
 		this.rotaryKeys = sqModel.RotaryKey
 		this.scenes = sqModel.sceneCount
+		this.cues = sqModel.cueCount
 	}
 
 	readonly #labelsDescs: Record<InputOutputType, LabelDesc> = {

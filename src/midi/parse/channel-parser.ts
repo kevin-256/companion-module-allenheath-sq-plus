@@ -7,6 +7,9 @@ export interface MixerMessageEvents {
 	/** A scene change to `newScene` (zero-based) occurred. */
 	scene: [newScene: OneIndexed]
 
+	/** A cue change to `newCue` (zero-based) occurred. */
+	cue: [newCue: OneIndexed]
+
 	/**
 	 * The input/output identified by MSB/LSB was muted (`vf=1`) or unmuted
 	 * (`vf=0`).
@@ -82,7 +85,7 @@ export class ChannelParser extends EventEmitter<MixerMessageEvents> {
 				if ((first[0] & 0xf0) === 0xb0) {
 					// Scene change
 					// [BN 00 aa] [CN bb]
-					if (first[1] === 0x00) {
+					if (first[1] === 0x00 && [0x00, 0x01, 0x02].includes(first[2])) {
 						const second = yield
 						if ((second[0] & 0xf0) !== 0xc0) {
 							verboseLog(`Malformed scene change ${manyPrettyBytes(first, second)}, ignoring`)
@@ -95,6 +98,24 @@ export class ChannelParser extends EventEmitter<MixerMessageEvents> {
 
 						const newScene = ((aa & 0x7f) << 7) + bb + 1
 						this.emit('scene', oneIndexedNumber(newScene))
+						continue read_message
+					} // [BN 00 aa] [CN bb]
+
+					// Cue change
+					// [BN 00 aa] [CN bb]
+					if (first[1] === 0x00 && [0x0a, 0x0b, 0x0c].includes(first[2])) {
+						const second = yield
+						if ((second[0] & 0xf0) !== 0xc0) {
+							verboseLog(`Malformed Cue change ${manyPrettyBytes(first, second)}, ignoring`)
+							first = second
+							continue parse_message
+						}
+
+						const aa = first[2] - 0x0a
+						const bb = second[1]
+
+						const newCue = ((aa & 0x7f) << 7) + bb + 1
+						this.emit('cue', oneIndexedNumber(newCue))
 						continue read_message
 					} // [BN 00 aa] [CN bb]
 

@@ -1,5 +1,11 @@
 import type { CompanionVariableDefinitions } from '@companion-module/base'
-import { CurrentSceneId, SceneRecalledTriggerId, type SQVariables } from './manifest.js'
+import {
+	CurrentSceneId,
+	SceneRecalledTriggerId,
+	CurrentCueId,
+	CueRecalledTriggerId,
+	type SQVariables,
+} from './manifest.js'
 import type { Model } from '../mixer/model.js'
 import { type NRPN, splitNRPN } from '../mixer/nrpn/nrpn.js'
 import { forEachOutputLevel } from '../mixer/nrpn/output.js'
@@ -31,6 +37,12 @@ export function getVariables(model: Model): CompanionVariableDefinitions<SQVaria
 		},
 		[CurrentSceneId]: {
 			name: 'Scene - Current',
+		},
+		[CueRecalledTriggerId]: {
+			name: 'Cue - Cue Recalled Trigger',
+		},
+		[CurrentCueId]: {
+			name: 'Cue - Current',
 		},
 
 		...levelVariables,

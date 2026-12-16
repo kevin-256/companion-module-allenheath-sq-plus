@@ -14,6 +14,7 @@ type ModelType = {
 	softKeyCount: number
 	RotaryKey: number
 	sceneCount: number
+	cueCount: number
 }
 
 export const SQModels: { [K in ModelId]: ModelType } = {
@@ -29,6 +30,7 @@ export const SQModels: { [K in ModelId]: ModelType } = {
 		softKeyCount: 8,
 		RotaryKey: 0,
 		sceneCount: 300,
+		cueCount: 300,
 	},
 	SQ6: {
 		chCount: 48,
@@ -42,6 +44,7 @@ export const SQModels: { [K in ModelId]: ModelType } = {
 		softKeyCount: 16,
 		RotaryKey: 4,
 		sceneCount: 300,
+		cueCount: 300,
 	},
 	SQ7: {
 		chCount: 48,
@@ -55,6 +58,7 @@ export const SQModels: { [K in ModelId]: ModelType } = {
 		softKeyCount: 16,
 		RotaryKey: 8,
 		sceneCount: 300,
+		cueCount: 300,
 	},
 }
 

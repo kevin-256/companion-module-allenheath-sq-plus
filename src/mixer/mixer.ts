@@ -42,7 +42,13 @@ import { LR, LRStrip, MuteOperation, type PanBalance } from '../types.js'
 import { type OneIndexed, oneIndexedNumber, type ZeroIndexed } from '../utils/indexed.js'
 import { prettyByte, prettyBytes } from '../utils/pretty.js'
 import { sleep, asyncSleep } from '../utils/sleep.js'
-import { CurrentSceneId, SceneRecalledTriggerId, type SQVariables } from '../variables/manifest.js'
+import {
+	CurrentSceneId,
+	SceneRecalledTriggerId,
+	CurrentCueId,
+	CueRecalledTriggerId,
+	type SQVariables,
+} from '../variables/manifest.js'
 
 /**
  * The two values of the NRPN fader law setting in the mixer.  The two values
@@ -299,6 +305,27 @@ export class Mixer {
 	sceneRecalledTrigger = Math.floor(Math.random() * 65536)
 
 	/**
+	 * The cue currently recalled on the mixer.  (The MIDI API doesn't allow us
+	 * to query the current cue, so this initial value is arbitrary.)
+	 *
+	 * Note that this value isn't updated when cue-change messages are *sent*
+	 * to the mixer, but only when cue-change messages are received *from* the
+	 * mixer (including when the cue was changed on the mixer or with MixPad).
+	 * Thus it slightly lags reality rather than slightly preceding it.
+	 */
+	currentCue = oneIndexedNumber(1)
+
+	/**
+	 * The current value of the `cueRecalledTrigger` variable, whose value is
+	 * changed every time a cue is recalled (whether or not the new cue is
+	 * different from the old cue).
+	 *
+	 * This value is randomly initialized to prevent users depending on its
+	 * exact value.
+	 */
+	cueRecalledTrigger = Math.floor(Math.random() * 65536)
+
+	/**
 	 * Send the given bytes to the mixer.
 	 */
 	send(data: readonly number[]): void {
@@ -484,6 +511,17 @@ export class Mixer {
 				[CurrentSceneId]: newScene,
 			})
 		})
+		mixerChannelParser.on('cue', (newCue: OneIndexed) => {
+			verboseLog(`Cue recalled: ${newCue}`)
+
+			this.currentCue = newCue
+
+			const cueRecalledTrigger = ++this.cueRecalledTrigger
+			instance.setVariableValues({
+				[CueRecalledTriggerId]: cueRecalledTrigger,
+				[CurrentCueId]: newCue,
+			})
+		})
 		mixerChannelParser.on('mute', (nrpn: NRPN<'mute'>, vf: number) => {
 			verboseLog(`Mute received: ${prettyNRPN(nrpn)}, VF=${prettyByte(vf)}`)
 
@@ -605,6 +643,51 @@ export class Mixer {
 		}
 
 		this.setScene(oneIndexedNumber(newScene))
+	}
+
+	/**
+	 * Recall the specified cue.  (Note that if the cue doesn't exist, SQ
+	 * mixers will not change cue.)
+	 *
+	 * @param cue
+	 *   The cue to recall.
+	 */
+	setCue(cue: OneIndexed): void {
+		const midiChannelNibble = this.#midiChannelNibble()
+		const cueEncoded = cue - 1
+
+		const BN = 0xb0 | midiChannelNibble
+		const CN = 0xc0 | midiChannelNibble
+		const cueUpper = ((cueEncoded >> 7) + 0x0a) & 0x0f
+		const cueLower = cueEncoded & 0x7f
+
+		const cueCommand = [BN, 0, cueUpper, CN, cueLower]
+		// XXX handle better
+		void this.sendCommands([cueCommand])
+	}
+
+	/**
+	 * Adjust the current cue by `adjust`, clamping to the actual cue range
+	 * if necessary.  (Note that if the cue doesn't exist, SQ mixers will not
+	 * change cue.)  Therefore `adjust=1` is the same as attempting to recall
+	 * the next cue and `adjust=-1` is the same as attempting to recall the
+	 * previous cue.
+	 *
+	 * @param adjust
+	 *    The amount to adjust the current cue by; may be negative.
+	 */
+	stepCueBy(adjust: number): void {
+		let newCue = this.currentCue + adjust
+		if (newCue < 1) {
+			newCue = 1
+		} else {
+			const cueCount = this.model.cues
+			if (cueCount < newCue) {
+				newCue = cueCount
+			}
+		}
+
+		this.setCue(oneIndexedNumber(newCue))
 	}
 
 	/** Perform the supplied mute operation upon the strip of the given type. */

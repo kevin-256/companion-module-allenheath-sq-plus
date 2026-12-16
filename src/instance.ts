@@ -16,7 +16,13 @@ import { Mixer } from './mixer/mixer.js'
 import type { Model } from './mixer/model.js'
 import { getPresetDefinitions } from './presets/definitions.js'
 import { getPresetsStructure } from './presets/structure.js'
-import { CurrentSceneId, SceneRecalledTriggerId, type SQVariables } from './variables/manifest.js'
+import {
+	CurrentSceneId,
+	SceneRecalledTriggerId,
+	CurrentCueId,
+	CueRecalledTriggerId,
+	type SQVariables,
+} from './variables/manifest.js'
 import { getVariables } from './variables/variables.js'
 
 /** An SQ mixer connection instance. */
@@ -104,11 +110,13 @@ export class sqInstance extends InstanceBase<SQManifest> {
 
 		this.setVariableValues({
 			[SceneRecalledTriggerId]: mixer.sceneRecalledTrigger,
+			[CueRecalledTriggerId]: mixer.cueRecalledTrigger,
 
 			// This value may very well be wrong, but there's no defined way to
 			// query what the current scene is, nor to be updated if it changes
 			// and this module didn't do it.
 			[CurrentSceneId]: 1,
+			[CurrentCueId]: 1,
 		})
 	}
 

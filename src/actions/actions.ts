@@ -10,6 +10,7 @@ import { outputLevelActions } from './output/level.js'
 import { outputPanBalanceActions } from './output/pan-balance.js'
 import { panBalanceActions } from './pan-balance.js'
 import { sceneActions } from './scene.js'
+import { cueActions } from './cue.js'
 import { softKeyActions } from './softkey.js'
 
 /**
@@ -49,5 +50,6 @@ export function getActions(
 		...outputLevelActions(instance, mixer),
 		...outputPanBalanceActions(instance, mixer),
 		...sceneActions(instance, mixer),
+		...cueActions(instance, mixer),
 	}
 }
