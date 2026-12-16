@@ -110,6 +110,9 @@ export function getModelId(config: SQConfig): ModelId {
 		case 'SQ5':
 		case 'SQ6':
 		case 'SQ7':
+		case 'SQ5_PLUS':
+		case 'SQ6_PLUS':
+		case 'SQ7_PLUS':
 			return modelStr
 		default:
 			return DefaultModel
@@ -306,6 +309,9 @@ export function GetConfigFields(): SomeCompanionConfigField[] {
 				{ id: 'SQ5', label: 'SQ 5' },
 				{ id: 'SQ6', label: 'SQ 6' },
 				{ id: 'SQ7', label: 'SQ 7' },
+				{ id: 'SQ5_PLUS', label: 'SQ 5+' },
+				{ id: 'SQ6_PLUS', label: 'SQ 6+' },
+				{ id: 'SQ7_PLUS', label: 'SQ 7+' },
 			],
 		},
 		{

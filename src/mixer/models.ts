@@ -1,6 +1,6 @@
 export const DefaultModel = 'SQ5'
 
-export type ModelId = 'SQ5' | 'SQ6' | 'SQ7'
+export type ModelId = 'SQ5' | 'SQ6' | 'SQ7' | 'SQ5_PLUS' | 'SQ6_PLUS' | 'SQ7_PLUS'
 
 type ModelType = {
 	chCount: number
@@ -8,6 +8,8 @@ type ModelType = {
 	grpCount: number
 	fxrCount: number
 	fxsCount: number
+	fxUltrarCount: number
+	fxUltrasCount: number
 	mtxCount: number
 	dcaCount: number
 	muteGroupCount: number
@@ -23,6 +25,8 @@ export const SQModels: { [K in ModelId]: ModelType } = {
 		grpCount: 12,
 		fxrCount: 8,
 		fxsCount: 4,
+		fxUltrarCount: 0,
+		fxUltrasCount: 0,
 		mtxCount: 3,
 		dcaCount: 8,
 		muteGroupCount: 8,
@@ -36,6 +40,8 @@ export const SQModels: { [K in ModelId]: ModelType } = {
 		grpCount: 12,
 		fxrCount: 8,
 		fxsCount: 4,
+		fxUltrarCount: 0,
+		fxUltrasCount: 0,
 		mtxCount: 3,
 		dcaCount: 8,
 		muteGroupCount: 8,
@@ -49,7 +55,54 @@ export const SQModels: { [K in ModelId]: ModelType } = {
 		grpCount: 12,
 		fxrCount: 8,
 		fxsCount: 4,
+		fxUltrarCount: 0,
+		fxUltrasCount: 0,
 		mtxCount: 3,
+		dcaCount: 8,
+		muteGroupCount: 8,
+		softKeyCount: 16,
+		RotaryKey: 8,
+		sceneCount: 300,
+	},
+	SQ5_PLUS: {
+		chCount: 48,
+		mixCount: 12,
+		grpCount: 12,
+		fxrCount: 8,
+		fxsCount: 4,
+		fxUltrarCount: 4,
+		fxUltrasCount: 4,
+		mtxCount: 6,
+		dcaCount: 8,
+		muteGroupCount: 8,
+		softKeyCount: 8,
+		RotaryKey: 0,
+		sceneCount: 300,
+	},
+	SQ6_PLUS: {
+		chCount: 48,
+		mixCount: 12,
+		grpCount: 12,
+		fxrCount: 8,
+		fxsCount: 4,
+		fxUltrarCount: 4,
+		fxUltrasCount: 4,
+		mtxCount: 6,
+		dcaCount: 8,
+		muteGroupCount: 8,
+		softKeyCount: 16,
+		RotaryKey: 4,
+		sceneCount: 300,
+	},
+	SQ7_PLUS: {
+		chCount: 48,
+		mixCount: 12,
+		grpCount: 12,
+		fxrCount: 8,
+		fxsCount: 4,
+		fxUltrarCount: 4,
+		fxUltrasCount: 4,
+		mtxCount: 6,
 		dcaCount: 8,
 		muteGroupCount: 8,
 		softKeyCount: 16,

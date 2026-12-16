@@ -31,6 +31,6 @@
 		"entrypoint": "../dist/main.js"
 	},
 	"manufacturer": "Allen & Heath",
-	"products": ["SQ5", "SQ6", "SQ7"],
-	"keywords": ["SQ5", "SQ6", "SQ7"]
+	"products": ["SQ5", "SQ6", "SQ7", "SQ5+", "SQ6+", "SQ7+"],
+	"keywords": ["SQ5", "SQ6", "SQ7", "SQ5+", "SQ6+", "SQ7+"]
 }

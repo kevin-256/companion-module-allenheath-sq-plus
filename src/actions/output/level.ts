@@ -100,14 +100,15 @@ export function tryConvertOldLevelToOutputActionToSinkSpecific(action: OldCompan
 		// No valid inputs below zero.  Do nothing so an invalid option is
 		// retained as-is.
 		return false
-	} else if (input < 1) {
+	} else if (input === 0) {
 		// LR is 0.
 		// The new action doesn't include an input property because there's only
 		// one LR.
 		delete options[ObsoleteOutputLevelFaderOptionId]
 		action.actionId = OutputLevelActionId.LRLevelOutput
 		return true
-	} else if (input < 1 + mixCount) {
+	} else if (input <= mixCount) {
+		// 0<input<=mixCount
 		// Mix is [0x1, 0x1 + 12).
 		newInput = input - 1
 		newActionId = OutputLevelActionId.MixLevelOutput
