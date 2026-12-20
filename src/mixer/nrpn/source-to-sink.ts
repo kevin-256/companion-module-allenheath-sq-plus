@@ -15,7 +15,7 @@ type SourceToSinkInfo = {
 	 * Base parameter MSB/LSB values for controlling the level of some source in
 	 * some sink.
 	 *
-	 * For example, input channels, groups, and FX returns can be assigned to FX
+	 * For example, input channels, groups, FX returns and FX Ultra returns can be assigned to FX
 	 * sends with levels set, so those relationships would define this property.
 	 * Meanwhile input channel levels can't be set in groups, so this property
 	 * would be absent for that relationship.

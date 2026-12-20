@@ -18,6 +18,7 @@ import {
 import {
 	MuteDCAPresetId,
 	MuteFXReturnPresetId,
+	MuteFXUltraReturnPresetId,
 	MuteFXSendPresetId,
 	MuteFXUltraSendPresetId,
 	MuteGroupPresetId,
@@ -148,6 +149,7 @@ export function mutePresets(): CompanionPresetDefinitions<SQManifest> {
 		[MuteFXSendPresetId]: createNumberedSignalMutePreset('FX Send', 'mute_fx_send'),
 		[MuteFXUltraSendPresetId]: createNumberedSignalMutePreset('FX Ultra Send', 'mute_fx_ultra_send'),
 		[MuteFXReturnPresetId]: createNumberedSignalMutePreset('FX Return', 'mute_fx_return'),
+		[MuteFXUltraReturnPresetId]: createNumberedSignalMutePreset('FX Ultra Return', 'mute_fx_ultra_return'),
 		[MuteDCAPresetId]: createNumberedSignalMutePreset('DCA', 'mute_dca'),
 		[MuteMuteGroupPresetId]: createNumberedSignalMutePreset('Mute Group', 'mute_mutegroup'),
 	}

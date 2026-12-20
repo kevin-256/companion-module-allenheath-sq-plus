@@ -10,13 +10,17 @@ export const LevelActionId = {
 	InputChannelLevelInMixOrLR: 'chlev_to_mix',
 	GroupLevelInMixOrLR: 'grplev_to_mix',
 	FXReturnLevelInMixOrLR: 'fxrlev_to_mix',
+	FXUltraReturnLevelInMixOrLR: 'fxultrarlev_to_mix',
 	FXReturnLevelInGroup: 'fxrlev_to_grp',
+	FXUltraReturnLevelInGroup: 'fxultrarlev_to_grp',
 	InputChannelLevelInFXSend: 'chlev_to_fxs',
 	InputChannelLevelInFXUltraSend: 'chlev_to_fxus',
 	GroupLevelInFXSend: 'grplev_to_fxs',
 	GroupLevelInFXUltraSend: 'grplev_to_fxus',
 	FXReturnLevelInFXSend: 'fxrlev_to_fxs',
+	FXUltraReturnLevelInFXSend: 'fxultrarlev_to_fxs',
 	FXReturnLevelInFXUltraSend: 'fxrlev_to_fxus',
+	FXUltraReturnLevelInFXUltraSend: 'fxultrarlev_to_fxus',
 	MixOrLRLevelInMatrix: 'mixlev_to_mtx',
 	GroupLevelInMatrix: 'grplev_to_mtx',
 } as const
@@ -58,7 +62,18 @@ export type LevelActions = {
 	[LevelActionId.FXReturnLevelInMixOrLR]: {
 		options: LevelFadeSourceInMixOrLROptions
 	}
+	[LevelActionId.FXUltraReturnLevelInMixOrLR]: {
+		options: LevelFadeSourceInMixOrLROptions
+	}
 	[LevelActionId.FXReturnLevelInGroup]: {
+		// This action reflected a onetime A&H MIDI API docs bug.  It's now been
+		// gutted and takes only an `invalid` option corresponding to a
+		// static-text "option".
+		options: {
+			invalid: string
+		}
+	}
+	[LevelActionId.FXUltraReturnLevelInGroup]: {
 		// This action reflected a onetime A&H MIDI API docs bug.  It's now been
 		// gutted and takes only an `invalid` option corresponding to a
 		// static-text "option".
@@ -81,7 +96,13 @@ export type LevelActions = {
 	[LevelActionId.FXReturnLevelInFXSend]: {
 		options: LevelFadeSourceInSinkOptions
 	}
+	[LevelActionId.FXUltraReturnLevelInFXSend]: {
+		options: LevelFadeSourceInSinkOptions
+	}
 	[LevelActionId.FXReturnLevelInFXUltraSend]: {
+		options: LevelFadeSourceInSinkOptions
+	}
+	[LevelActionId.FXUltraReturnLevelInFXUltraSend]: {
 		options: LevelFadeSourceInSinkOptions
 	}
 	[LevelActionId.MixOrLRLevelInMatrix]: {

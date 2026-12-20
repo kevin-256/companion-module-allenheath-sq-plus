@@ -677,6 +677,11 @@ export class Mixer {
 		this.#mute(fxReturn, 'fxReturn', op)
 	}
 
+	/** Act upon the mute status of the given FX Ultra return. */
+	muteFXUltraReturn(fxUltraReturn: ZeroIndexed, op: MuteOperation): void {
+		this.#mute(fxUltraReturn, 'fxUltraReturn', op)
+	}
+
 	/** Act upon the mute status of the given DCA. */
 	muteDCA(dca: ZeroIndexed, op: MuteOperation): void {
 		this.#mute(dca, 'dca', op)
@@ -840,6 +845,21 @@ export class Mixer {
 	}
 
 	/**
+	 * Assign the given FX Ultra return to the supplied mixes (possibly including the
+	 * LR mix), making it active or inactive dependent on `active`.
+	 *
+	 * @param fxUltraReturn
+	 *   The FX Ultra return to alter in mixes.
+	 * @param active
+	 *   Whether to make the FX Ultra return active or inactive in the mixes.
+	 * @param mixes
+	 *   The mixes to activate it in, potentially including the LR mix.
+	 */
+	assignFXUltraReturnToMixesAndLR(fxUltraReturn: ZeroIndexed, active: boolean, mixes: readonly MixOrLR[]): void {
+		this.#assignSourceToMixesAndLR(fxUltraReturn, 'fxUltraReturn', active, mixes)
+	}
+
+	/**
 	 * Assign the given FX return to the supplied groups, making it active
 	 * or inactive dependent on `active`.
 	 *
@@ -852,6 +872,21 @@ export class Mixer {
 	 */
 	assignFXReturnToGroups(fxReturn: ZeroIndexed, active: boolean, groups: readonly ZeroIndexed[]): void {
 		this.#assignSourceToSinks(fxReturn, active, groups, ['fxReturn', 'group'])
+	}
+
+	/**
+	 * Assign the given FX Ultra return to the supplied groups, making it active
+	 * or inactive dependent on `active`.
+	 *
+	 * @param fxUltraReturn
+	 *   The FX Ultra return to alter in groups.
+	 * @param active
+	 *   Whether to make the FX Ultra return active or inactive in the groups.
+	 * @param groups
+	 *   The groups to activate it in.
+	 */
+	assignFXUltraReturnToGroups(fxUltraReturn: ZeroIndexed, active: boolean, groups: readonly ZeroIndexed[]): void {
+		this.#assignSourceToSinks(fxUltraReturn, active, groups, ['fxUltraReturn', 'group'])
 	}
 
 	/**
@@ -934,11 +969,26 @@ export class Mixer {
 	}
 
 	/**
+	 * Assign the given FX Ultra return to the supplied FX sends, making it active or
+	 * inactive dependent on `active`.
+	 *
+	 * @param fxUltraReturn
+	 *   The FX Ultra return to alter in FX sends.
+	 * @param active
+	 *   Whether to make the group active or inactive in the FX sends.
+	 * @param fxSends
+	 *   The FX sends to activate it in.
+	 */
+	assignFXUltraReturnToFXSends(fxUltraReturn: ZeroIndexed, active: boolean, fxSends: readonly ZeroIndexed[]): void {
+		this.#assignSourceToSinks(fxUltraReturn, active, fxSends, ['fxUltraReturn', 'fxSend'])
+	}
+
+	/**
 	 * Assign the given FX return to the supplied FXUltra sends, making it active or
 	 * inactive dependent on `active`.
 	 *
 	 * @param fxReturn
-	 *   The FX return to alter in FXUltra sends.
+	 *   The FX return to alter in FX Ultra sends.
 	 * @param active
 	 *   Whether to make the group active or inactive in the FXUltra sends.
 	 * @param fxUltraSends
@@ -946,6 +996,25 @@ export class Mixer {
 	 */
 	assignFXReturnToFXUltraSends(fxReturn: ZeroIndexed, active: boolean, fxUltraSends: readonly ZeroIndexed[]): void {
 		this.#assignSourceToSinks(fxReturn, active, fxUltraSends, ['fxReturn', 'fxUltraSend'])
+	}
+
+	/**
+	 * Assign the given FX Ultra return to the supplied FXUltra sends, making it active or
+	 * inactive dependent on `active`.
+	 *
+	 * @param fxUltraReturn
+	 *   The FX Ultra return to alter in FX Ultra sends.
+	 * @param active
+	 *   Whether to make the group active or inactive in the FX Ultra sends.
+	 * @param fxUltraSends
+	 *   The FX Ultra sends to activate it in.
+	 */
+	assignFXUltraReturnToFXUltraSends(
+		fxUltraReturn: ZeroIndexed,
+		active: boolean,
+		fxUltraSends: readonly ZeroIndexed[],
+	): void {
+		this.#assignSourceToSinks(fxUltraReturn, active, fxUltraSends, ['fxUltraReturn', 'fxUltraSend'])
 	}
 
 	/**

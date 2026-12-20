@@ -10,7 +10,9 @@ export const PanBalanceActionId = {
 	InputChannelPanBalanceInMixOrLR: 'chpan_to_mix',
 	GroupPanBalanceInMixOrLR: 'grppan_to_mix',
 	FXReturnPanBalanceInMixOrLR: 'fxrpan_to_mix',
+	FXUltraReturnPanBalanceInMixOrLR: 'fxultrarpan_to_mix',
 	FXReturnPanBalanceInGroup: 'fxrpan_to_grp',
+	FXUltraReturnPanBalanceInGroup: 'fxultrarpan_to_grp',
 	MixOrLRPanBalanceInMatrix: 'mixpan_to_mtx',
 	GroupPanBalanceInMatrix: 'grppan_to_mtx',
 } as const
@@ -52,7 +54,18 @@ export type PanBalanceActions = {
 	[PanBalanceActionId.FXReturnPanBalanceInMixOrLR]: {
 		options: PanBalanceSourceInMixOrLROptions
 	}
+	[PanBalanceActionId.FXUltraReturnPanBalanceInMixOrLR]: {
+		options: PanBalanceSourceInMixOrLROptions
+	}
 	[PanBalanceActionId.FXReturnPanBalanceInGroup]: {
+		// This action reflected a onetime A&H MIDI API docs bug.  It's now been
+		// gutted and takes only an `invalid` option corresponding to a
+		// static-text "option".
+		options: {
+			invalid: string
+		}
+	}
+	[PanBalanceActionId.FXUltraReturnPanBalanceInGroup]: {
 		// This action reflected a onetime A&H MIDI API docs bug.  It's now been
 		// gutted and takes only an `invalid` option corresponding to a
 		// static-text "option".
