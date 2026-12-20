@@ -34,18 +34,27 @@ function createFXSends(model: Model): DropdownChoice[] {
 	})
 	return fxSends
 }
+function createFXUltraSends(model: Model): DropdownChoice[] {
+	const fxUltraSends: DropdownChoice[] = []
+	model.forEach('fxUltraSend', (fxus, fxusLabel) => {
+		fxUltraSends.push({ label: fxusLabel, id: fxus + 1 })
+	})
+	return fxUltraSends
+}
 
 export class Choices {
 	readonly mixesAndLR
 	readonly groups
 	readonly matrixes
 	readonly fxSends
+	readonly fxUltraSends
 
 	constructor(model: Model) {
 		this.mixesAndLR = createMixesAndLR(model)
 		this.groups = createGroups(model)
 		this.matrixes = createMatrixes(model)
 		this.fxSends = createFXSends(model)
+		this.fxUltraSends = createFXUltraSends(model)
 	}
 }
 

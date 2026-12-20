@@ -66,7 +66,9 @@ export const typeToMuteFeedback = {
 	muteGroup: MuteFeedbackId.MuteMuteGroup,
 	matrix: MuteFeedbackId.MuteMatrix,
 	fxReturn: MuteFeedbackId.MuteFXReturn,
+	fxUltraReturn: MuteFeedbackId.MuteFXUltraReturn,
 	fxSend: MuteFeedbackId.MuteFXSend,
+	fxUltraSend: MuteFeedbackId.MuteFXUltraSend,
 	dca: MuteFeedbackId.MuteDCA,
 } as const satisfies Record<InputOutputType, MuteFeedbackId>
 
@@ -136,9 +138,17 @@ export function muteFeedbacks(mixer: Mixer): CompanionFeedbackDefinitions<MuteFe
 			...CommonOptions,
 			...stripOptions('FX Return', 'fxReturn'),
 		},
+		[MuteFeedbackId.MuteFXUltraReturn]: {
+			...CommonOptions,
+			...stripOptions('FXUltra Return', 'fxUltraReturn'),
+		},
 		[MuteFeedbackId.MuteFXSend]: {
 			...CommonOptions,
 			...stripOptions('FX Send', 'fxSend'),
+		},
+		[MuteFeedbackId.MuteFXUltraSend]: {
+			...CommonOptions,
+			...stripOptions('FXUltra Send', 'fxUltraSend'),
 		},
 		[MuteFeedbackId.MuteMuteGroup]: {
 			...CommonOptions,

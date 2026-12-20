@@ -5,6 +5,7 @@ import {
 	MuteDCAPresetId,
 	MuteFXReturnPresetId,
 	MuteFXSendPresetId,
+	MuteFXUltraSendPresetId,
 	MuteGroupPresetId,
 	MuteInputChannelPresetId,
 	MuteLRPresetId,
@@ -49,20 +50,30 @@ const SignalTypes = {
 		presetId: MuteFXSendPresetId,
 		order: 5,
 	},
+	fxUltraSend: {
+		label: 'FX Ultra Send',
+		presetId: MuteFXUltraSendPresetId,
+		order: 6,
+	},
 	fxReturn: {
 		label: 'FX Return',
 		presetId: MuteFXReturnPresetId,
-		order: 6,
+		order: 7,
+	},
+	fxUltraReturn: {
+		label: 'FX UltraReturn',
+		presetId: MuteFXUltraSendPresetId, //TODO only for testing
+		order: 8,
 	},
 	dca: {
 		label: 'DCA',
 		presetId: MuteDCAPresetId,
-		order: 7,
+		order: 9,
 	},
 	muteGroup: {
 		label: 'Mute Group',
 		presetId: MuteMuteGroupPresetId,
-		order: 8,
+		order: 10,
 	},
 } satisfies Record<
 	InputOutputType,

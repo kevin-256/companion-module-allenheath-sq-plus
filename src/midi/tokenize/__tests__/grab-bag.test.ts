@@ -75,7 +75,7 @@ describe('parse MIDI data', () => {
 		])
 	})
 
-	test('scene change (as sent by SQ5 with extra data byte, generating an extra message)', async () => {
+	test('scene change (as sent by SQ5+ with extra data byte, generating an extra message)', async () => {
 		return TestMidiTokenizing([
 			MixerWriteMidiBytes([0xb2, 0x00, 0x01, 0xc2, 0x00, 0x01]),
 			ExpectChannelMessage([0xb2, 0x00, 0x01]),

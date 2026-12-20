@@ -97,7 +97,7 @@ export const CallbackInfo = {
 		'0:82': ['mute_fx_send', 1],
 		'0:83': ['mute_fx_send', 2],
 		'0:84': ['mute_fx_send', 3],
-		// '0:0': ['mute_fx_ultra_send', 0],
+		// '0:0': ['mute_fx_ultra_send', 0], //TODO missing in the documentation
 		// '0:0': ['mute_fx_ultra_send', 1],
 		// '0:0': ['mute_fx_ultra_send', 2],
 		// '0:0': ['mute_fx_ultra_send', 3],

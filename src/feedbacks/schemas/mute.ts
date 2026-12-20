@@ -12,7 +12,9 @@ export const MuteFeedbackId = {
 	MuteMatrix: 'mute_matrix',
 	MuteDCA: 'mute_dca',
 	MuteFXReturn: 'mute_fx_return',
+	MuteFXUltraReturn: 'mute_fx_ultra_return',
 	MuteFXSend: 'mute_fx_send',
+	MuteFXUltraSend: 'mute_fx_ultra_send',
 	MuteMuteGroup: 'mute_mutegroup',
 } as const
 
@@ -46,7 +48,9 @@ export type MuteFeedbacks = {
 	[MuteFeedbackId.MuteMatrix]: MuteFeedbackNumberedSignalType
 	[MuteFeedbackId.MuteDCA]: MuteFeedbackNumberedSignalType
 	[MuteFeedbackId.MuteFXReturn]: MuteFeedbackNumberedSignalType
+	[MuteFeedbackId.MuteFXUltraReturn]: MuteFeedbackNumberedSignalType
 	[MuteFeedbackId.MuteFXSend]: MuteFeedbackNumberedSignalType
+	[MuteFeedbackId.MuteFXUltraSend]: MuteFeedbackNumberedSignalType
 	[MuteFeedbackId.MuteMuteGroup]: MuteFeedbackNumberedSignalType
 }
 

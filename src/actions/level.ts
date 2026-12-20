@@ -39,6 +39,7 @@ import { moveZeroIndexedOptionToOneIndexed } from '../upgrades/zero-indexed-to-o
 import type { ZeroIndexed } from '../utils/indexed.js'
 
 const ObsoleteFXReturnLevelinFXSendId = 'fxslev_to_fxs'
+const ObsoleteFXUltraReturnLevelinFXUltraSendId = 'fxultraslev_to_fxultras'
 
 /**
  * The action id for setting the level of an FX return in an FX send used to
@@ -57,6 +58,26 @@ export function tryFixFXRLevelInFXSIdTypo(action: CompanionMigrationAction): boo
 	}
 
 	action.actionId = LevelActionId.FXReturnLevelInFXSend
+	return true
+}
+
+/**
+ * The action id for setting the level of an FXUltra return in an FXUltra send used to
+ * contain a typo: it claimed to be an "FXUltra Send to FXUltra Send" level.  Update the
+ * id to fix the typo.
+ *
+ * @param action
+ *   The action to potentially upgrade.
+ * @returns
+ *   True iff the action was an FXUltra Return to FXUltra Send level action and its action
+ *   ID was corrected.
+ */
+export function tryFixFXUltraRLevelInFXUltraSIdTypo(action: CompanionMigrationAction): boolean {
+	if (action.actionId !== ObsoleteFXUltraReturnLevelinFXUltraSendId) {
+		return false
+	}
+
+	action.actionId = LevelActionId.FXReturnLevelInFXUltraSend
 	return true
 }
 
@@ -114,8 +135,11 @@ const UserUnfriendlyOptionInfo = {
 	[LevelActionId.GroupLevelInMixOrLR]: OnlySinkIsMixOrLR,
 	[LevelActionId.FXReturnLevelInMixOrLR]: OnlySinkIsMixOrLR,
 	[LevelActionId.InputChannelLevelInFXSend]: SourceAndSinkAreNotMixOrLR,
+	[LevelActionId.InputChannelLevelInFXUltraSend]: SourceAndSinkAreNotMixOrLR,
 	[LevelActionId.GroupLevelInFXSend]: SourceAndSinkAreNotMixOrLR,
+	[LevelActionId.GroupLevelInFXUltraSend]: SourceAndSinkAreNotMixOrLR,
 	[LevelActionId.FXReturnLevelInFXSend]: SourceAndSinkAreNotMixOrLR,
+	[LevelActionId.FXReturnLevelInFXUltraSend]: SourceAndSinkAreNotMixOrLR,
 	[LevelActionId.GroupLevelInMatrix]: SourceAndSinkAreNotMixOrLR,
 	[LevelActionId.MixOrLRLevelInMatrix]: OnlySourceIsMixOrLR,
 	// FXR to Group is omitted because the action is obsolete and does nothing.
@@ -262,12 +286,13 @@ export function levelActions(
 	let MixOrLRSource: MixOrLRSource
 
 	let FXSendSink: Sink
+	let FXUltraSendSink: Sink
 	let MixOrLRSink: MixOrLRSink
 	let MatrixSink: Sink
 	{
 		const sourceNumber = (label: string, type: 'inputChannel' | 'group' | 'fxReturn') =>
 			faderNumber(label, LevelSetSourceOptionId, counts, type)
-		const sinkNumber = (label: string, type: 'group' | 'fxSend' | 'matrix') =>
+		const sinkNumber = (label: string, type: 'group' | 'fxSend' | 'fxUltraSend' | 'matrix') =>
 			faderNumber(label, LevelSetSinkOptionId, counts, type)
 
 		InputChannelSource = sourceNumber('Input channel', 'inputChannel')
@@ -276,6 +301,7 @@ export function levelActions(
 		MixOrLRSource = mixOrLROption('Mix', LevelSetSourceOptionId, mixesAndLR)
 
 		FXSendSink = sinkNumber('FX Send', 'fxSend')
+		FXUltraSendSink = sinkNumber('FXUltra Send', 'fxUltraSend')
 		MixOrLRSink = mixOrLROption('Mix', LevelSetSinkOptionId, mixesAndLR)
 		MatrixSink = sinkNumber('Matrix', 'matrix')
 	}
@@ -357,6 +383,13 @@ export function levelActions(
 				fadeAction(options, ['inputChannel', 'fxSend'])
 			},
 		},
+		[LevelActionId.InputChannelLevelInFXUltraSend]: {
+			name: 'Fader channel level to FXUltra send',
+			options: [InputChannelSource, FXUltraSendSink, LevelOption, FadingOption],
+			callback: async ({ options }) => {
+				fadeAction(options, ['inputChannel', 'fxUltraSend'])
+			},
+		},
 		[LevelActionId.GroupLevelInFXSend]: {
 			name: 'Fader group level to FX send',
 			options: [GroupSource, FXSendSink, LevelOption, FadingOption],
@@ -364,11 +397,25 @@ export function levelActions(
 				fadeAction(options, ['group', 'fxSend'])
 			},
 		},
+		[LevelActionId.GroupLevelInFXUltraSend]: {
+			name: 'Fader group level to FXUltra send',
+			options: [GroupSource, FXUltraSendSink, LevelOption, FadingOption],
+			callback: async ({ options }) => {
+				fadeAction(options, ['group', 'fxUltraSend'])
+			},
+		},
 		[LevelActionId.FXReturnLevelInFXSend]: {
 			name: 'Fader FX return level to FX send',
 			options: [FXReturnSource, FXSendSink, LevelOption, FadingOption],
 			callback: async ({ options }) => {
 				fadeAction(options, ['fxReturn', 'fxSend'])
+			},
+		},
+		[LevelActionId.FXReturnLevelInFXUltraSend]: {
+			name: 'Fader FX return level to FXUltra send',
+			options: [FXReturnSource, FXUltraSendSink, LevelOption, FadingOption],
+			callback: async ({ options }) => {
+				fadeAction(options, ['fxReturn', 'fxUltraSend'])
 			},
 		},
 		[LevelActionId.MixOrLRLevelInMatrix]: {

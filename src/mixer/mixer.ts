@@ -3,15 +3,7 @@ import { type CompanionVariableValue, InstanceStatus, TCPHelper } from '@compani
 import { OutputPanBalanceActionId } from '../actions/output/schemas/pan-balance.js'
 import { PanBalanceActionId } from '../actions/schemas/pan-balance.js'
 import { type CallbackInfoType, CallbackInfo } from '../callback.js'
-import {
-	getFaderLaw,
-	getHost,
-	getMidiChannel,
-	getModelId,
-	getRetrieveStatusAtStartup,
-	getVerbose,
-	type Host,
-} from '../config.js'
+import { getFaderLaw, getHost, getMidiChannel, getRetrieveStatusAtStartup, getVerbose, type Host } from '../config.js'
 import { typeToMuteFeedback } from '../feedbacks/mute.js'
 import type { sqInstance } from '../instance.js'
 import {
@@ -325,7 +317,7 @@ export class Mixer {
 	/** Create a mixer for the given instance. */
 	constructor(instance: sqInstance) {
 		this.#instance = instance
-		this.model = new Model(getModelId(instance.config))
+		this.model = new Model(instance.config)
 	}
 
 	/**
@@ -675,6 +667,11 @@ export class Mixer {
 		this.#mute(fxSend, 'fxSend', op)
 	}
 
+	/** Act upon the mute status of the given FXUltra send. */
+	muteFXUltraSend(fxUltraSend: ZeroIndexed, op: MuteOperation): void {
+		this.#mute(fxUltraSend, 'fxUltraSend', op)
+	}
+
 	/** Act upon the mute status of the given FX return. */
 	muteFXReturn(fxReturn: ZeroIndexed, op: MuteOperation): void {
 		this.#mute(fxReturn, 'fxReturn', op)
@@ -873,6 +870,25 @@ export class Mixer {
 	}
 
 	/**
+	 * Assign the given input channel to the supplied FXUltra sends, making it active
+	 * or inactive dependent on `active`.
+	 *
+	 * @param inputChannel
+	 *   The input channel to alter in FXUltra sends.
+	 * @param active
+	 *   Whether to make the input channel active or inactive in the FXUltra sends.
+	 * @param fxUltraSends
+	 *   The FXUltra sends to activate it in.
+	 */
+	assignInputChannelToFXUltraSends(
+		inputChannel: ZeroIndexed,
+		active: boolean,
+		fxUltraSends: readonly ZeroIndexed[],
+	): void {
+		this.#assignSourceToSinks(inputChannel, active, fxUltraSends, ['inputChannel', 'fxUltraSend'])
+	}
+
+	/**
 	 * Assign the given group to the supplied FX sends, making it active or
 	 * inactive dependent on `active`.
 	 *
@@ -888,6 +904,21 @@ export class Mixer {
 	}
 
 	/**
+	 * Assign the given group to the supplied FXUltra sends, making it active or
+	 * inactive dependent on `active`.
+	 *
+	 * @param group
+	 *   The group to alter in FXUltra sends.
+	 * @param active
+	 *   Whether to make the group active or inactive in the FXUltra sends.
+	 * @param fxUltraSends
+	 *   The FXUltra sends to activate it in.
+	 */
+	assignGroupToFXUltraSends(group: ZeroIndexed, active: boolean, fxUltraSends: readonly ZeroIndexed[]): void {
+		this.#assignSourceToSinks(group, active, fxUltraSends, ['group', 'fxUltraSend'])
+	}
+
+	/**
 	 * Assign the given FX return to the supplied FX sends, making it active or
 	 * inactive dependent on `active`.
 	 *
@@ -900,6 +931,21 @@ export class Mixer {
 	 */
 	assignFXReturnToFXSends(fxReturn: ZeroIndexed, active: boolean, fxSends: readonly ZeroIndexed[]): void {
 		this.#assignSourceToSinks(fxReturn, active, fxSends, ['fxReturn', 'fxSend'])
+	}
+
+	/**
+	 * Assign the given FX return to the supplied FXUltra sends, making it active or
+	 * inactive dependent on `active`.
+	 *
+	 * @param fxReturn
+	 *   The FX return to alter in FXUltra sends.
+	 * @param active
+	 *   Whether to make the group active or inactive in the FXUltra sends.
+	 * @param fxUltraSends
+	 *   The FXUltra sends to activate it in.
+	 */
+	assignFXReturnToFXUltraSends(fxReturn: ZeroIndexed, active: boolean, fxUltraSends: readonly ZeroIndexed[]): void {
+		this.#assignSourceToSinks(fxReturn, active, fxUltraSends, ['fxReturn', 'fxUltraSend'])
 	}
 
 	/**

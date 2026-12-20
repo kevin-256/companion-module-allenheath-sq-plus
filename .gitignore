@@ -3,7 +3,7 @@ node_modules/
 package-lock.json
 /pkg
 /pkg.tgz
-/allenheath-sq-*.tgz
+/allenheath-sq-plus*.tgz
 /dist
 /.yarn
 /.vscode

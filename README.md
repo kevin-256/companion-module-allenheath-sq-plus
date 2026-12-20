@@ -1,6 +1,8 @@
-# companion-module-allenheath-sq
+# companion-module-allenheath-sq-plus
 
 See [HELP.md](./companion/HELP.md) and [LICENSE](./LICENSE)
+
+This is a fork of the original [Companion SQ module](https://github.com/bitfocus/companion-module-allenheath-sq)
 
 ## Getting started
 
