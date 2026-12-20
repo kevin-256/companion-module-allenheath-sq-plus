@@ -1,14 +1,14 @@
 {
 	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
 	"type": "connection",
-	"id": "allenheath-sq",
-	"name": "allenheath-sq",
+	"id": "allenheath-sq-plus",
+	"name": "allenheath-sq-plus",
 	"shortname": "SQ",
 	"description": "Allen & Heath SQ module for Companion",
 	"version": "0.0.0",
 	"license": "MIT",
-	"repository": "git+https://github.com/bitfocus/companion-module-allenheath-sq.git",
-	"bugs": "https://github.com/bitfocus/companion-module-allenheath-sq/issues",
+	"repository": "git+https://github.com/bitfocus/companion-module-allenheath-sq-plus.git",
+	"bugs": "https://github.com/bitfocus/companion-module-allenheath-sq-plus/issues",
 	"maintainers": [
 		{
 			"name": "Max Kiusso",
@@ -21,6 +21,10 @@
 		{
 			"name": "Jeff Walden",
 			"email": "jwalden@mit.edu"
+		},
+		{
+			"name": "Kevin Polesello",
+			"email": "kevin256.github@gmail.com"
 		}
 	],
 	"legacyIds": [],
@@ -31,6 +35,6 @@
 		"entrypoint": "../dist/main.js"
 	},
 	"manufacturer": "Allen & Heath",
-	"products": ["SQ5", "SQ6", "SQ7", "SQ5+", "SQ6+", "SQ7+"],
-	"keywords": ["SQ5", "SQ6", "SQ7", "SQ5+", "SQ6+", "SQ7+"]
+	"products": ["SQ5+", "SQ6+", "SQ7+"],
+	"keywords": ["SQ5+", "SQ6+", "SQ7+"]
 }

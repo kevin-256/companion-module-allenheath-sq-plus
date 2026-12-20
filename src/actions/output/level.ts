@@ -260,6 +260,18 @@ export function outputLevelActions(instance: sqInstance, mixer: Mixer): Companio
 			},
 		},
 
+		[OutputLevelActionId.FXUltraSendLevelOutput]: {
+			name: 'FXUltra Send fader level to output',
+			options: [faderOption('FXUltra Send', 'fxUltraSend'), LevelOption, FadingOption],
+			callback: async ({ options }) => {
+				const nrpn = getOutputLevelNRPN(instance, model, options, 'fxUltraSend')
+				if (nrpn === null) {
+					return
+				}
+				fadeAction(nrpn, options)
+			},
+		},
+
 		[OutputLevelActionId.MatrixLevelOutput]: {
 			name: 'Matrix fader level to output',
 			options: [faderOption('Matrix', 'matrix'), LevelOption, FadingOption],

@@ -12,8 +12,11 @@ export const AssignActionId = {
 	FXReturnToMix: 'fxr_to_mix',
 	FXReturnToGroup: 'fxr_to_grp',
 	InputChannelToFXSend: 'ch_to_fxs',
+	InputChannelToFXUltraSend: 'ch_to_fxus',
 	GroupToFXSend: 'grp_to_fxs',
+	GroupToFXUltraSend: 'grp_to_fxus',
 	FXReturnToFXSend: 'fxr_to_fxs',
+	FXReturnToFXUltraSend: 'fxr_to_fxus',
 	MixToMatrix: 'mix_to_mtx',
 	GroupToMatrix: 'grp_to_mtx',
 } as const
@@ -77,10 +80,19 @@ export type AssignActions = {
 	[AssignActionId.InputChannelToFXSend]: {
 		options: AssignSourceToSinksOptions
 	}
+	[AssignActionId.InputChannelToFXUltraSend]: {
+		options: AssignSourceToSinksOptions
+	}
 	[AssignActionId.GroupToFXSend]: {
 		options: AssignSourceToSinksOptions
 	}
+	[AssignActionId.GroupToFXUltraSend]: {
+		options: AssignSourceToSinksOptions
+	}
 	[AssignActionId.FXReturnToFXSend]: {
+		options: AssignSourceToSinksOptions
+	}
+	[AssignActionId.FXReturnToFXUltraSend]: {
 		options: AssignSourceToSinksOptions
 	}
 	[AssignActionId.MixToMatrix]: {

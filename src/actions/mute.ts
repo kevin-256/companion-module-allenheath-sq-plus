@@ -281,6 +281,19 @@ export function muteActions(instance: sqInstance, mixer: Mixer): CompanionAction
 				mixer.muteFXSend(n, status)
 			},
 		},
+		[MuteActionId.MuteFXUltraSend]: {
+			name: 'Mute FXUltra Send',
+			options: [faderOption('FXUltra Send', 'fxUltraSend'), MuteOption],
+			callback: async ({ options: opt }) => {
+				const options = getMuteOptions(instance, model, opt, 'fxUltraSend')
+				if (options === null) {
+					return
+				}
+
+				const { n, status } = options
+				mixer.muteFXUltraSend(n, status)
+			},
+		},
 		[MuteActionId.MuteFXReturn]: {
 			name: 'Mute FX Return',
 			options: [faderOption('FX Return', 'fxReturn'), MuteOption],

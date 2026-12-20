@@ -24,13 +24,13 @@ describe('config upgrade to specify a missing model', () => {
 		expect(tryEnsureModelOptionInConfig(configMissingModel)).toBe(true)
 
 		expect('model' in configMissingModel).toBe(true)
-		expect(configMissingModel.model).toBe('SQ5')
+		expect(configMissingModel.model).toBe('SQ5_PLUS')
 	})
 
-	test("config with model='SQ5'", () => {
-		const configWithModelSQ5: RawConfig = {
+	test("config with model='SQ5_PLUS'", () => {
+		const configWithModelSQ5PLus: RawConfig = {
 			host: '127.0.0.1',
-			model: 'SQ5',
+			model: 'SQ5 +',
 			level: 'LinearTaper',
 			talkback: 0,
 			midich: 0,
@@ -39,19 +39,19 @@ describe('config upgrade to specify a missing model', () => {
 			verbose: false,
 		}
 
-		expect('model' in configWithModelSQ5).toBe(true)
-		expect(configWithModelSQ5.model).toBe('SQ5')
+		expect('model' in configWithModelSQ5PLus).toBe(true)
+		expect(configWithModelSQ5PLus.model).toBe('SQ5_PLUS')
 
-		expect(tryEnsureModelOptionInConfig(configWithModelSQ5)).toBe(false)
+		expect(tryEnsureModelOptionInConfig(configWithModelSQ5PLus)).toBe(false)
 
-		expect('model' in configWithModelSQ5).toBe(true)
-		expect(configWithModelSQ5.model).toBe('SQ5')
+		expect('model' in configWithModelSQ5PLus).toBe(true)
+		expect(configWithModelSQ5PLus.model).toBe('SQ5_PLUS')
 	})
 
-	test("config with model='SQ7'", () => {
-		const configWithModelSQ7: RawConfig = {
+	test("config with model='SQ7_PLUS'", () => {
+		const configWithModelSQ7Plus: RawConfig = {
 			host: '127.0.0.1',
-			model: 'SQ7',
+			model: 'SQ7_PLUS',
 			level: 'LinearTaper',
 			talkback: 0,
 			midich: 0,
@@ -60,13 +60,13 @@ describe('config upgrade to specify a missing model', () => {
 			verbose: false,
 		}
 
-		expect('model' in configWithModelSQ7).toBe(true)
-		expect(configWithModelSQ7.model).toBe('SQ7')
+		expect('model' in configWithModelSQ7Plus).toBe(true)
+		expect(configWithModelSQ7Plus.model).toBe('SQ7_PLUS')
 
-		expect(tryEnsureModelOptionInConfig(configWithModelSQ7)).toBe(false)
+		expect(tryEnsureModelOptionInConfig(configWithModelSQ7Plus)).toBe(false)
 
-		expect('model' in configWithModelSQ7).toBe(true)
-		expect(configWithModelSQ7.model).toBe('SQ7')
+		expect('model' in configWithModelSQ7Plus).toBe(true)
+		expect(configWithModelSQ7Plus.model).toBe('SQ7_PLUS')
 	})
 })
 
@@ -74,7 +74,7 @@ describe('config upgrade to specify a missing label', () => {
 	test('config without label', () => {
 		const configMissingLabel: RawConfig = {
 			host: '127.0.0.1',
-			model: 'SQ5',
+			model: 'SQ5_PLUS',
 			level: 'LinearTaper',
 			talkback: 0,
 			midich: 0,
@@ -90,10 +90,10 @@ describe('config upgrade to specify a missing label', () => {
 		expect(configMissingLabel.label).toBe('SQ')
 	})
 
-	test("config with label='sq5'", () => {
-		const configWithLabelSQ5: RawConfig = {
+	test("config with label='sq5_plus'", () => {
+		const configWithLabelSQ5Plus: RawConfig = {
 			host: '127.0.0.1',
-			model: 'SQ5',
+			model: 'SQ5_PLUS',
 			level: 'LinearTaper',
 			talkback: 0,
 			midich: 0,
@@ -102,13 +102,13 @@ describe('config upgrade to specify a missing label', () => {
 			verbose: false,
 		}
 
-		expect('label' in configWithLabelSQ5).toBe(true)
-		expect(configWithLabelSQ5.label).toBe('sq5')
+		expect('label' in configWithLabelSQ5Plus).toBe(true)
+		expect(configWithLabelSQ5Plus.label).toBe('sq5_plus')
 
-		expect(tryEnsureLabelInConfig(configWithLabelSQ5)).toBe(false)
+		expect(tryEnsureLabelInConfig(configWithLabelSQ5Plus)).toBe(false)
 
-		expect('label' in configWithLabelSQ5).toBe(true)
-		expect(configWithLabelSQ5.label).toBe('sq5')
+		expect('label' in configWithLabelSQ5Plus).toBe(true)
+		expect(configWithLabelSQ5Plus.label).toBe('sq5_plus')
 	})
 })
 
@@ -116,7 +116,7 @@ describe('config upgrade to remove an unnecessary label', () => {
 	test('config without label', () => {
 		const configMissingLabel: RawConfig = {
 			host: '127.0.0.1',
-			model: 'SQ5',
+			model: 'SQ5_PLUS',
 			level: 'LinearTaper',
 			talkback: 0,
 			midich: 0,
@@ -134,7 +134,7 @@ describe('config upgrade to remove an unnecessary label', () => {
 	test('config with label', () => {
 		const configWithLabel: RawConfig = {
 			host: '127.0.0.1',
-			model: 'SQ5',
+			model: 'SQ5_PLUS',
 			level: 'LinearTaper',
 			talkback: 0,
 			midich: 0,
@@ -155,7 +155,7 @@ describe('config field renames', () => {
 	test('level', () => {
 		const config: RawConfig = {
 			host: '',
-			model: 'SQ5',
+			model: 'SQ5_PLUS',
 			level: 'AudioTaper',
 			talkback: 3,
 			midich: 7,

@@ -9,8 +9,7 @@ type MuteParameterBaseRaw = Readonly<Record<InputOutputType, Readonly<UnbrandedP
  * is considered to be a special category, distinct from mixes, that consists of
  * only the single LR mix.
  *
- * These values are the pairs in the columns of the relevant tables in the
- * [SQ MIDI Protocol document](https://www.allen-heath.com/content/uploads/2023/11/SQ-MIDI-Protocol-Issue5.pdf).
+ * These values are the pairs in the columns of the relevant tables in the documentation
  */
 const MuteParameterBaseRaw = {
 	inputChannel: { MSB: 0x00, LSB: 0x00 },
@@ -19,7 +18,9 @@ const MuteParameterBaseRaw = {
 	group: { MSB: 0x00, LSB: 0x30 },
 	matrix: { MSB: 0x00, LSB: 0x55 },
 	fxSend: { MSB: 0x00, LSB: 0x51 },
+	fxUltraSend: { MSB: 0x00, LSB: 0x51 }, // TODO the documentation is lacking
 	fxReturn: { MSB: 0x00, LSB: 0x3c },
+	fxUltraReturn: { MSB: 0x00, LSB: 0x3c }, // TODO the documentation is lacking
 	dca: { MSB: 0x02, LSB: 0x00 },
 	muteGroup: { MSB: 0x04, LSB: 0x00 },
 } as const satisfies MuteParameterBaseRaw

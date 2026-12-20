@@ -12,8 +12,11 @@ export const LevelActionId = {
 	FXReturnLevelInMixOrLR: 'fxrlev_to_mix',
 	FXReturnLevelInGroup: 'fxrlev_to_grp',
 	InputChannelLevelInFXSend: 'chlev_to_fxs',
+	InputChannelLevelInFXUltraSend: 'chlev_to_fxus',
 	GroupLevelInFXSend: 'grplev_to_fxs',
+	GroupLevelInFXUltraSend: 'grplev_to_fxus',
 	FXReturnLevelInFXSend: 'fxrlev_to_fxs',
+	FXReturnLevelInFXUltraSend: 'fxrlev_to_fxus',
 	MixOrLRLevelInMatrix: 'mixlev_to_mtx',
 	GroupLevelInMatrix: 'grplev_to_mtx',
 } as const
@@ -66,10 +69,19 @@ export type LevelActions = {
 	[LevelActionId.InputChannelLevelInFXSend]: {
 		options: LevelFadeSourceInSinkOptions
 	}
+	[LevelActionId.InputChannelLevelInFXUltraSend]: {
+		options: LevelFadeSourceInSinkOptions
+	}
 	[LevelActionId.GroupLevelInFXSend]: {
 		options: LevelFadeSourceInSinkOptions
 	}
+	[LevelActionId.GroupLevelInFXUltraSend]: {
+		options: LevelFadeSourceInSinkOptions
+	}
 	[LevelActionId.FXReturnLevelInFXSend]: {
+		options: LevelFadeSourceInSinkOptions
+	}
+	[LevelActionId.FXReturnLevelInFXUltraSend]: {
 		options: LevelFadeSourceInSinkOptions
 	}
 	[LevelActionId.MixOrLRLevelInMatrix]: {

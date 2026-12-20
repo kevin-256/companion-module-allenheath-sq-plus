@@ -1,13 +1,13 @@
 import { Regex, type SomeCompanionConfigField } from '@companion-module/base'
 import { type FaderLaw, RetrieveStatusAtStartup } from './mixer/mixer.js'
-import { DefaultModel, getCommonCount, type ModelId } from './mixer/models.js'
+import { DefaultModel, getCommonCount, SQModels, type ModelId } from './mixer/models.js'
 import type { Branded } from './utils/brand.js'
 import { type OneIndexed, oneIndexedNumber, type ZeroIndexed, zeroIndexedNumber } from './utils/indexed.js'
 
-const FaderLawOptionId = 'faderLaw'
-const TalkbackChannelOptionId = 'talkbackChannel'
-const MidiChannelOptionId = 'midiChannel'
-const RetrieveStatusOptionId = 'retrieveStatusAtStartup'
+export const FaderLawOptionId = 'faderLaw'
+export const TalkbackChannelOptionId = 'talkbackChannel'
+export const MidiChannelOptionId = 'midiChannel'
+export const RetrieveStatusOptionId = 'retrieveStatusAtStartup'
 
 /**
  * A less-typed config type suitable for use where a representation less
@@ -67,6 +67,10 @@ export type SQConfig = {
 	 */
 	[RetrieveStatusOptionId]: string
 
+	isMatrix1Stereo: boolean
+	isMatrix2Stereo: boolean
+	isMatrix3Stereo: boolean
+
 	/**
 	 * Log a whole bunch of extra information about ongoing operation if verbose
 	 * logging is enabled.
@@ -107,9 +111,6 @@ const toModelId = String
 export function getModelId(config: SQConfig): ModelId {
 	const modelStr = String(config.model)
 	switch (modelStr) {
-		case 'SQ5':
-		case 'SQ6':
-		case 'SQ7':
 		case 'SQ5_PLUS':
 		case 'SQ6_PLUS':
 		case 'SQ7_PLUS':
@@ -175,6 +176,33 @@ export function getRetrieveStatusAtStartup(config: SQConfig): RetrieveStatusAtSt
 	}
 }
 
+const toIsMatrix1Stereo = Boolean
+
+/** Get the matrix 1 mode stereo/mono. */
+export function getIsMatrix1Stereo(config: SQConfig): boolean {
+	if (SQModels[getModelId(config)].mtxCount === 3) {
+		return true
+	}
+	const isMatrix1Stereo = Boolean(config.isMatrix1Stereo)
+	return isMatrix1Stereo !== false //Implicit default true
+}
+
+const toIsMatrix2Stereo = Boolean
+
+/** Get the matrix 2 mode stereo/mono. */
+export function getIsMatrix2Stereo(config: SQConfig): boolean {
+	const isMatrix2Stereo = Boolean(config.isMatrix2Stereo)
+	return isMatrix2Stereo !== false //Implicit default true
+}
+
+const toIsMatrix3Stereo = Boolean
+
+/** Get the matrix 3 mode stereo/mono. */
+export function getIsMatrix3Stereo(config: SQConfig): boolean {
+	const isMatrix3Stereo = Boolean(config.isMatrix3Stereo)
+	return isMatrix3Stereo !== false //Implicit default true
+}
+
 const toVerbose = Boolean
 
 /** Get whether verbose logging is enabled. */
@@ -192,6 +220,9 @@ export function validateConfig(config: RawConfig): asserts config is SQConfig {
 	config.talkbackChannel = toTalkbackChannel(config.talkbackChannel)
 	config.midiChannel = toMidiChannel(config.midiChannel)
 	config.retrieveStatusAtStartup = toRetrieveStatusAtStartup(config.retrieveStatusAtStartup)
+	config.isMatrix1Stereo = toIsMatrix1Stereo(config.isMatrix1Stereo)
+	config.isMatrix2Stereo = toIsMatrix2Stereo(config.isMatrix2Stereo)
+	config.isMatrix3Stereo = toIsMatrix3Stereo(config.isMatrix3Stereo)
 	config.verbose = toVerbose(config.verbose)
 }
 
@@ -287,7 +318,7 @@ export function GetConfigFields(): SomeCompanionConfigField[] {
 		{
 			type: 'static-text',
 			id: 'info',
-			width: 12,
+			width: 6,
 			label: 'Information',
 			value: 'This module is for Allen & Heath SQ series mixing consoles.',
 		},
@@ -306,9 +337,6 @@ export function GetConfigFields(): SomeCompanionConfigField[] {
 			width: 6,
 			default: DefaultModel,
 			choices: [
-				{ id: 'SQ5', label: 'SQ 5' },
-				{ id: 'SQ6', label: 'SQ 6' },
-				{ id: 'SQ7', label: 'SQ 7' },
 				{ id: 'SQ5_PLUS', label: 'SQ 5+' },
 				{ id: 'SQ6_PLUS', label: 'SQ 6+' },
 				{ id: 'SQ7_PLUS', label: 'SQ 7+' },
@@ -349,6 +377,27 @@ export function GetConfigFields(): SomeCompanionConfigField[] {
 		},
 		{
 			type: 'checkbox',
+			id: 'isMatrix1Stereo',
+			label: 'Matrix 1 Stereo',
+			width: 4,
+			default: true,
+		},
+		{
+			type: 'checkbox',
+			id: 'isMatrix2Stereo',
+			label: 'Matrix 2 Stereo',
+			width: 4,
+			default: true,
+		},
+		{
+			type: 'checkbox',
+			id: 'isMatrix3Stereo',
+			label: 'Matrix 3 Stereo',
+			width: 4,
+			default: true,
+		},
+		{
+			type: 'checkbox',
 			id: 'verbose',
 			label: 'Enable Verbose Logging',
 			width: 12,
@@ -377,6 +426,9 @@ export function noConnectionConfig(): SQConfig {
 		talkbackChannel: 0,
 		midiChannel: oneIndexedNumber(1),
 		retrieveStatusAtStartup: RetrieveStatusAtStartup.Fully,
+		isMatrix1Stereo: true,
+		isMatrix2Stereo: true,
+		isMatrix3Stereo: true,
 		verbose: false,
 	}
 }
@@ -413,6 +465,14 @@ export function canUpdateConfigWithoutRestarting(oldConfig: SQConfig, newConfig:
 	// Changing MIDI channel could result in messages on old/new MIDI channel
 	// being missed, so force a restart.
 	if (oldConfig.midiChannel !== newConfig.midiChannel) {
+		return false
+	}
+
+	if (
+		oldConfig.isMatrix1Stereo !== newConfig.isMatrix1Stereo ||
+		oldConfig.isMatrix2Stereo !== newConfig.isMatrix2Stereo ||
+		oldConfig.isMatrix3Stereo !== newConfig.isMatrix3Stereo
+	) {
 		return false
 	}
 

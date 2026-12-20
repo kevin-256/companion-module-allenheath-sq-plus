@@ -1,4 +1,4 @@
-import { type ModelId, SQModels } from './models.js'
+import { SQModels } from './models.js'
 import {
 	type OutputCalculatorCache,
 	type OutputCalculatorForNRPN,
@@ -13,6 +13,7 @@ import {
 	type SourceToSinkCalculatorCache,
 } from './nrpn/source-to-sink.js'
 import { zeroIndexedNumber, type ZeroIndexed } from '../utils/indexed.js'
+import { getModelId, type SQConfig } from '../config.js'
 
 type ForEachFunctor = (n: ZeroIndexed, label: string, desc: string) => void
 
@@ -22,7 +23,9 @@ type MixerCounts = {
 	mix: number
 	group: number
 	fxReturn: number
+	fxUltraReturn: number
 	fxSend: number
+	fxUltraSend: number
 	matrix: number
 	dca: number
 	muteGroup: number
@@ -60,15 +63,17 @@ export class Model {
 	scenes: number
 
 	/** Create a representation of a mixer identified by `modelId`. */
-	constructor(modelId: ModelId) {
-		const sqModel = SQModels[modelId]
+	constructor(config: SQConfig) {
+		const sqModel = SQModels[getModelId(config)]
 
 		this.inputOutputCounts = {
 			inputChannel: sqModel.chCount,
 			mix: sqModel.mixCount,
 			group: sqModel.grpCount,
 			fxReturn: sqModel.fxrCount,
+			fxUltraReturn: sqModel.fxUltrarCount,
 			fxSend: sqModel.fxsCount,
+			fxUltraSend: sqModel.fxUltrasCount,
 			matrix: sqModel.mtxCount,
 			dca: sqModel.dcaCount,
 			muteGroup: sqModel.muteGroupCount,
@@ -103,9 +108,17 @@ export class Model {
 			pairs: [],
 			generate: (fxr) => [`FX RETURN ${fxr + 1}`, `FX Return ${fxr + 1}`],
 		},
+		fxUltraReturn: {
+			pairs: [],
+			generate: (fxr) => [`FXUltra RETURN ${fxr + 1}`, `FXUltra Return ${fxr + 1}`],
+		},
 		fxSend: {
 			pairs: [],
 			generate: (fxs) => [`FX SEND ${fxs + 1}`, `FX Send ${fxs + 1}`],
+		},
+		fxUltraSend: {
+			pairs: [],
+			generate: (fxs) => [`FXUltra SEND ${fxs + 1}`, `FXUltra Send ${fxs + 1}`],
 		},
 		matrix: {
 			pairs: [],
@@ -154,12 +167,14 @@ export class Model {
 			mix: null,
 			matrix: null,
 			fxSend: null,
+			fxUltraSend: null,
 			dca: null,
 		},
 		panBalance: {
 			lr: null,
 			mix: null,
 			matrix: null,
+			// fxUltraReturn: null, //TODO this should be here
 		},
 	}
 
@@ -172,17 +187,27 @@ export class Model {
 			inputChannel: {
 				group: null,
 				fxSend: null,
+				fxUltraSend: null,
 				mix: null,
 				lr: null,
 			},
 			fxReturn: {
 				fxSend: null,
+				fxUltraSend: null,
+				mix: null,
+				lr: null,
+				group: null,
+			},
+			fxUltraReturn: {
+				fxSend: null,
+				fxUltraSend: null,
 				mix: null,
 				lr: null,
 				group: null,
 			},
 			group: {
 				fxSend: null,
+				fxUltraSend: null,
 				mix: null,
 				lr: null,
 				matrix: null,
@@ -197,16 +222,26 @@ export class Model {
 		level: {
 			inputChannel: {
 				fxSend: null,
+				fxUltraSend: null,
 				mix: null,
 				lr: null,
 			},
 			fxReturn: {
 				fxSend: null,
+				fxUltraSend: null,
 				mix: null,
 				lr: null,
 			},
+			fxUltraReturn: {
+				fxSend: null,
+				fxUltraSend: null,
+				mix: null,
+				lr: null,
+				group: null,
+			},
 			group: {
 				fxSend: null,
+				fxUltraSend: null,
 				mix: null,
 				lr: null,
 				matrix: null,
@@ -220,14 +255,23 @@ export class Model {
 		},
 		panBalance: {
 			inputChannel: {
+				fxUltraSend: null,
 				mix: null,
 				lr: null,
 			},
 			fxReturn: {
+				fxUltraSend: null,
 				mix: null,
 				lr: null,
 			},
+			fxUltraReturn: {
+				fxUltraSend: null,
+				mix: null,
+				lr: null,
+				group: null,
+			},
 			group: {
+				fxUltraSend: null,
 				mix: null,
 				lr: null,
 				matrix: null,

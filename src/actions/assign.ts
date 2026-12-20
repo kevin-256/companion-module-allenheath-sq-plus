@@ -93,6 +93,11 @@ const ObsoleteFXSendSinksOptions = {
 	active: 'fxsActive',
 } as const satisfies ObsoleteSinksOptions
 
+const ObsoleteFXUltraSendSinksOptions = {
+	sinks: 'fxUltrasAssign',
+	active: 'fxUltrasActive',
+} as const satisfies ObsoleteSinksOptions
+
 const ObsoleteMatrixSinksOptions = {
 	sinks: 'mtxAssign',
 	active: 'mtxActive',
@@ -120,6 +125,10 @@ const ObsoleteAssignOptions = {
 		source: ObsoleteInputChannelSourceOptionId,
 		...ObsoleteFXSendSinksOptions,
 	},
+	[AssignActionId.InputChannelToFXUltraSend]: {
+		source: ObsoleteInputChannelSourceOptionId,
+		...ObsoleteFXUltraSendSinksOptions,
+	},
 	[AssignActionId.GroupToMatrix]: {
 		source: ObsoleteGroupSourceOptionId,
 		...ObsoleteMatrixSinksOptions,
@@ -128,9 +137,17 @@ const ObsoleteAssignOptions = {
 		source: ObsoleteGroupSourceOptionId,
 		...ObsoleteFXSendSinksOptions,
 	},
+	[AssignActionId.GroupToFXUltraSend]: {
+		source: ObsoleteGroupSourceOptionId,
+		...ObsoleteFXUltraSendSinksOptions,
+	},
 	[AssignActionId.FXReturnToFXSend]: {
 		source: ObsoleteFxReturnSourceOptionId,
 		...ObsoleteFXSendSinksOptions,
+	},
+	[AssignActionId.FXReturnToFXUltraSend]: {
+		source: ObsoleteFxReturnSourceOptionId,
+		...ObsoleteFXUltraSendSinksOptions,
 	},
 	[AssignActionId.InputChannelToMix]: {
 		source: ObsoleteInputChannelSourceOptionId,
@@ -372,12 +389,13 @@ export function assignActions(
 
 	let GroupSinks: Sinks
 	let FXSendSinks: Sinks
+	let FXUltraSendSinks: Sinks
 	let MixOrLRSinks: Sinks
 	let MatrixSinks: Sinks
 	{
 		const sourceNumber = (label: string, type: 'inputChannel' | 'group' | 'fxReturn') =>
 			sourceOption(label, AssignSourceOptionId, counts, type)
-		const sinkNumbers = (label: string, sinkChoice: 'groups' | 'fxSends' | 'matrixes') =>
+		const sinkNumbers = (label: string, sinkChoice: 'groups' | 'fxSends' | 'fxUltraSends' | 'matrixes') =>
 			sinksOption(label, sinkChoice, choices)
 
 		InputChannelSource = sourceNumber('Input Channel', 'inputChannel')
@@ -386,6 +404,7 @@ export function assignActions(
 
 		GroupSinks = sinkNumbers('Group', 'groups')
 		FXSendSinks = sinkNumbers('FX Send', 'fxSends')
+		FXUltraSendSinks = sinkNumbers('FX Ultra Send', 'fxUltraSends')
 		MixOrLRSinks = sinksOption('Mix', 'mixesAndLR', choices)
 		MatrixSinks = sinkNumbers('Matrix', 'matrixes')
 	}
@@ -399,7 +418,7 @@ export function assignActions(
 
 	const getSinks = (
 		options: AssignSourceAndSinksOptions | AssignMixOrLRSourceAndSinksOptions | AssignSourceAndMixesAndLRSinksOptions,
-		type: 'group' | 'fxSend' | 'matrix',
+		type: 'group' | 'fxSend' | 'fxUltraSend' | 'matrix',
 	) => assignOptionToSinks(options[AssignSinksOptionId], model, type)
 
 	return {
@@ -487,6 +506,20 @@ export function assignActions(
 			},
 		},
 
+		[AssignActionId.InputChannelToFXUltraSend]: {
+			name: 'Assign channel to FX Ultra Send',
+			options: [InputChannelSource, FXUltraSendSinks, StatusOption],
+			callback: async ({ options }) => {
+				const inputChannel = getSource(options, 'inputChannel')
+				if (inputChannel === null) {
+					return
+				}
+
+				const fxUltraSends = getSinks(options, 'fxUltraSend')
+				mixer.assignInputChannelToFXUltraSends(inputChannel, activate(options), fxUltraSends)
+			},
+		},
+
 		[AssignActionId.GroupToFXSend]: {
 			name: 'Assign group to FX send',
 			options: [GroupSource, FXSendSinks, StatusOption],
@@ -501,6 +534,20 @@ export function assignActions(
 			},
 		},
 
+		[AssignActionId.GroupToFXUltraSend]: {
+			name: 'Assign group to FX Ultra send',
+			options: [GroupSource, FXUltraSendSinks, StatusOption],
+			callback: async ({ options }) => {
+				const group = getSource(options, 'group')
+				if (group === null) {
+					return
+				}
+
+				const fxUltraSends = getSinks(options, 'fxUltraSend')
+				mixer.assignGroupToFXUltraSends(group, activate(options), fxUltraSends)
+			},
+		},
+
 		[AssignActionId.FXReturnToFXSend]: {
 			name: 'Assign FX return to FX send',
 			options: [FXReturnSource, FXSendSinks, StatusOption],
@@ -512,6 +559,20 @@ export function assignActions(
 
 				const fxSends = getSinks(options, 'fxSend')
 				mixer.assignFXReturnToFXSends(fxReturn, activate(options), fxSends)
+			},
+		},
+
+		[AssignActionId.FXReturnToFXUltraSend]: {
+			name: 'Assign FX return to FX Ultra send',
+			options: [FXReturnSource, FXUltraSendSinks, StatusOption],
+			callback: async ({ options }) => {
+				const fxReturn = getSource(options, 'fxReturn')
+				if (fxReturn === null) {
+					return
+				}
+
+				const fxUltraSends = getSinks(options, 'fxUltraSend')
+				mixer.assignFXReturnToFXUltraSends(fxReturn, activate(options), fxUltraSends)
 			},
 		},
 

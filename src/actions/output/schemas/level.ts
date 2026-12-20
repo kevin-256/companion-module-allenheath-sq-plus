@@ -9,6 +9,7 @@ export const OutputLevelActionId = {
 	LRLevelOutput: 'lr_level_output',
 	MixLevelOutput: 'mix_level_output',
 	FXSendLevelOutput: 'fxsend_level_output',
+	FXUltraSendLevelOutput: 'fxultrasend_level_output',
 	MatrixLevelOutput: 'matrix_level_output',
 	DCALevelOutput: 'dca_level_output',
 } as const
@@ -37,6 +38,9 @@ export type OutputLevelActions = {
 		options: OutputLevelWithSignalOptions
 	}
 	[OutputLevelActionId.FXSendLevelOutput]: {
+		options: OutputLevelWithSignalOptions
+	}
+	[OutputLevelActionId.FXUltraSendLevelOutput]: {
 		options: OutputLevelWithSignalOptions
 	}
 	[OutputLevelActionId.MatrixLevelOutput]: {

@@ -32,26 +32,25 @@ type OutputParametersType = Partial<Readonly<Record<InputOutputType, Readonly<Ou
  */
 const OutputParameterBaseRaw = {
 	lr: {
-		level: { MSB: 0x4f, LSB: 0x00 },
-		panBalance: { MSB: 0x5f, LSB: 0x00 },
+		level: { MSB: 0x4f, LSB: 0x50 },
+		panBalance: { MSB: 0x5f, LSB: 0x50 },
 	},
 	mix: {
-		level: { MSB: 0x4f, LSB: 0x01 },
-		panBalance: { MSB: 0x5f, LSB: 0x01 },
+		level: { MSB: 0x4f, LSB: 0x51 },
+		panBalance: { MSB: 0x5f, LSB: 0x51 },
 	},
-	// XXX Note that with 1.6.* firmware, if any matrixes have been split into
-	//     two mono matrixes, this likely mishandles stuff, as the first 1.6.*
-	//     release explicitly doesn't provide MIDI control of mono matrixes, and
-	//     this might affect stereo matrixes as well.
 	matrix: {
-		level: { MSB: 0x4f, LSB: 0x11 },
-		panBalance: { MSB: 0x5f, LSB: 0x11 },
+		level: { MSB: 0x4f, LSB: 0x61 },
+		panBalance: { MSB: 0x5f, LSB: 0x61 },
 	},
 	fxSend: {
-		level: { MSB: 0x4f, LSB: 0x0d },
+		level: { MSB: 0x4f, LSB: 0x5d },
+	},
+	fxUltraSend: {
+		level: { MSB: 0x4f, LSB: 0x50 },
 	},
 	dca: {
-		level: { MSB: 0x4f, LSB: 0x20 },
+		level: { MSB: 0x4f, LSB: 0x67 },
 	},
 } as const satisfies OutputParametersType
 
@@ -85,7 +84,9 @@ type OutputSinkMatchesNRPN<
 /** Enumerate all `Sink` usable as output supporting the given NRPN. */
 export type SinkAsOutputForNRPN<NRPN extends OutputNRPN> = OutputSinkMatchesNRPN<keyof OutputParameterBaseType, NRPN>[0]
 
-type assert_SupportedAsOutput = Expect<Equal<SinkAsOutputForNRPN<'level'>, 'lr' | 'mix' | 'matrix' | 'dca' | 'fxSend'>>
+type assert_SupportedAsOutput = Expect<
+	Equal<SinkAsOutputForNRPN<'level'>, 'lr' | 'mix' | 'matrix' | 'dca' | 'fxSend' | 'fxUltraSend'>
+>
 
 class OutputNRPNCalculator<T extends OutputNRPN> {
 	readonly #inputOutputCounts

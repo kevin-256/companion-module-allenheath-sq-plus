@@ -12,6 +12,7 @@ export const MuteActionId = {
 	MuteGroup: 'mute_group',
 	MuteMatrix: 'mute_matrix',
 	MuteFXSend: 'mute_fx_send',
+	MuteFXUltraSend: 'mute_fx_ultra_send',
 	MuteFXReturn: 'mute_fx_return',
 	MuteDCA: 'mute_dca',
 	MuteMuteGroup: 'mute_mutegroup',
@@ -55,6 +56,9 @@ export type MuteActions = {
 		options: MuteSignalOptions
 	}
 	[MuteActionId.MuteFXSend]: {
+		options: MuteSignalOptions
+	}
+	[MuteActionId.MuteFXUltraSend]: {
 		options: MuteSignalOptions
 	}
 	[MuteActionId.MuteFXReturn]: {

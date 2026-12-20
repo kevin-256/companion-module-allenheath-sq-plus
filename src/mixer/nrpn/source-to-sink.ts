@@ -65,6 +65,11 @@ const SourceToSinkParameterBaseRaw = {
 			assign: { MSB: 0x6c, LSB: 0x14 },
 			level: { MSB: 0x4c, LSB: 0x14 },
 		},
+		fxUltraSend: {
+			assign: { MSB: 0x60, LSB: 0x00 },
+			level: { MSB: 0x40, LSB: 0x00 },
+			panBalance: { MSB: 0x50, LSB: 0x00 },
+		},
 		mix: {
 			assign: { MSB: 0x60, LSB: 0x44 },
 			level: { MSB: 0x40, LSB: 0x44 },
@@ -81,6 +86,11 @@ const SourceToSinkParameterBaseRaw = {
 			assign: { MSB: 0x6e, LSB: 0x04 },
 			level: { MSB: 0x4e, LSB: 0x04 },
 		},
+		fxUltraSend: {
+			assign: { MSB: 0x6e, LSB: 0x04 },
+			level: { MSB: 0x4e, LSB: 0x04 },
+			panBalance: { MSB: 0x50, LSB: 0x3c },
+		},
 		mix: {
 			assign: { MSB: 0x66, LSB: 0x14 },
 			level: { MSB: 0x46, LSB: 0x14 },
@@ -95,10 +105,41 @@ const SourceToSinkParameterBaseRaw = {
 			assign: { MSB: 0x6b, LSB: 0x34 },
 		},
 	},
+	fxUltraReturn: {
+		fxSend: {
+			assign: { MSB: 0x60, LSB: 0x60 },
+			level: { MSB: 0x40, LSB: 0x60 },
+		},
+		fxUltraSend: {
+			assign: { MSB: 0x60, LSB: 0x44 },
+			level: { MSB: 0x40, LSB: 0x44 },
+			panBalance: { MSB: 0x50, LSB: 0x44 },
+		},
+		mix: {
+			assign: { MSB: 0x60, LSB: 0x48 },
+			level: { MSB: 0x40, LSB: 0x48 },
+			panBalance: { MSB: 0x50, LSB: 0x48 },
+		},
+		lr: {
+			assign: { MSB: 0x6f, LSB: 0x51 },
+			level: { MSB: 0x4f, LSB: 0x51 },
+			panBalance: { MSB: 0x5f, LSB: 0x51 },
+		},
+		group: {
+			assign: { MSB: 0x60, LSB: 0x54 },
+			level: { MSB: 0x40, LSB: 0x54 },
+			panBalance: { MSB: 0x50, LSB: 0x54 },
+		},
+	},
 	group: {
 		fxSend: {
 			assign: { MSB: 0x6d, LSB: 0x54 },
 			level: { MSB: 0x4d, LSB: 0x54 },
+		},
+		fxUltraSend: {
+			assign: { MSB: 0x60, LSB: 0x30 },
+			level: { MSB: 0x40, LSB: 0x30 },
+			panBalance: { MSB: 0x50, LSB: 0x30 },
 		},
 		mix: {
 			assign: { MSB: 0x65, LSB: 0x04 },
@@ -111,9 +152,9 @@ const SourceToSinkParameterBaseRaw = {
 			panBalance: { MSB: 0x50, LSB: 0x30 },
 		},
 		matrix: {
-			assign: { MSB: 0x6e, LSB: 0x4b },
-			level: { MSB: 0x4e, LSB: 0x4b },
-			panBalance: { MSB: 0x5e, LSB: 0x4b },
+			assign: { MSB: 0x6e, LSB: 0x72 },
+			level: { MSB: 0x4e, LSB: 0x72 },
+			panBalance: { MSB: 0x5e, LSB: 0x72 },
 		},
 	},
 	lr: {
@@ -125,9 +166,9 @@ const SourceToSinkParameterBaseRaw = {
 	},
 	mix: {
 		matrix: {
-			assign: { MSB: 0x6e, LSB: 0x27 },
-			level: { MSB: 0x4e, LSB: 0x27 },
-			panBalance: { MSB: 0x5e, LSB: 0x27 },
+			assign: { MSB: 0x6e, LSB: 0x2a },
+			level: { MSB: 0x4e, LSB: 0x2a },
+			panBalance: { MSB: 0x5e, LSB: 0x2a },
 		},
 	},
 } as const satisfies SourceToSinkType
