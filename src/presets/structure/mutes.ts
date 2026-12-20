@@ -4,6 +4,7 @@ import { MutePresetStripLocalVariableId } from '../definitions/mutes.js'
 import {
 	MuteDCAPresetId,
 	MuteFXReturnPresetId,
+	MuteFXUltraReturnPresetId,
 	MuteFXSendPresetId,
 	MuteFXUltraSendPresetId,
 	MuteGroupPresetId,
@@ -62,7 +63,7 @@ const SignalTypes = {
 	},
 	fxUltraReturn: {
 		label: 'FX UltraReturn',
-		presetId: MuteFXUltraSendPresetId, //TODO only for testing
+		presetId: MuteFXUltraReturnPresetId,
 		order: 8,
 	},
 	dca: {

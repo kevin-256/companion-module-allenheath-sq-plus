@@ -6,6 +6,7 @@ export const MuteMatrixPresetId = 'mute-matrix-preset'
 export const MuteFXSendPresetId = 'mute-fxsend-preset'
 export const MuteFXUltraSendPresetId = 'mute-fxultrasend-preset'
 export const MuteFXReturnPresetId = 'mute-fxreturn-preset'
+export const MuteFXUltraReturnPresetId = 'mute-fxultrareturn-preset'
 export const MuteDCAPresetId = 'mute-dca-preset'
 export const MuteMuteGroupPresetId = 'mute-mutegroup-preset'
 

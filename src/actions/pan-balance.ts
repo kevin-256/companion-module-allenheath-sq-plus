@@ -60,6 +60,8 @@ export function tryUpgradePanBalanceMixOrLREncoding(action: CompanionMigrationAc
 		case PanBalanceActionId.GroupPanBalanceInMixOrLR:
 		case PanBalanceActionId.FXReturnPanBalanceInMixOrLR:
 			return tryUpgradeMixOrLROptionEncoding(action, ObsoletePanBalanceSinkOptionId)
+		case PanBalanceActionId.FXUltraReturnPanBalanceInMixOrLR:
+			return tryUpgradeMixOrLROptionEncoding(action, ObsoletePanBalanceSinkOptionId)
 		case PanBalanceActionId.MixOrLRPanBalanceInMatrix:
 			return tryUpgradeMixOrLROptionEncoding(action, ObsoletePanBalanceSourceOptionId)
 		default:
@@ -89,11 +91,12 @@ const SourceAndSinkAreNotMixOrLR = {
 
 const UserUnfriendlyOptionInfo = {
 	[PanBalanceActionId.FXReturnPanBalanceInMixOrLR]: OnlySinkIsMixOrLR,
+	[PanBalanceActionId.FXUltraReturnPanBalanceInMixOrLR]: OnlySinkIsMixOrLR,
 	[PanBalanceActionId.GroupPanBalanceInMatrix]: SourceAndSinkAreNotMixOrLR,
 	[PanBalanceActionId.GroupPanBalanceInMixOrLR]: OnlySinkIsMixOrLR,
 	[PanBalanceActionId.InputChannelPanBalanceInMixOrLR]: OnlySinkIsMixOrLR,
 	[PanBalanceActionId.MixOrLRPanBalanceInMatrix]: OnlySourceIsMixOrLR,
-} as const satisfies Record<Exclude<PanBalanceActionId, 'fxrpan_to_grp'>, SourceSinkInfo>
+} as const satisfies Record<Exclude<PanBalanceActionId, 'fxrpan_to_grp' | 'fxultrarpan_to_grp'>, SourceSinkInfo>
 
 export function tryMakePanBalanceSourceSinkOptionsUserFriendly(action: CompanionMigrationAction): boolean {
 	if (!Object.hasOwn(UserUnfriendlyOptionInfo, action.actionId)) {
@@ -223,12 +226,13 @@ export function panBalanceActions(
 	let InputChannelSource: CompanionInputFieldNumber<typeof PanBalanceSourceOptionId>
 	let GroupSource: CompanionInputFieldNumber<typeof PanBalanceSourceOptionId>
 	let FXReturnSource: CompanionInputFieldNumber<typeof PanBalanceSourceOptionId>
+	let FXUltraReturnSource: CompanionInputFieldNumber<typeof PanBalanceSourceOptionId>
 	let MixOrLRSource: CompanionInputFieldDropdown<typeof PanBalanceSourceOptionId>
 
 	let MatrixSink: CompanionInputFieldNumber<typeof PanBalanceSinkOptionId>
 	let MixOrLRSink: CompanionInputFieldDropdown<typeof PanBalanceSinkOptionId>
 	{
-		const sourceNumber = (label: string, type: 'inputChannel' | 'group' | 'fxReturn') =>
+		const sourceNumber = (label: string, type: 'inputChannel' | 'group' | 'fxReturn' | 'fxUltraReturn') =>
 			faderNumber(label, PanBalanceSourceOptionId, counts, type)
 		const sinkNumber = (label: string, type: 'matrix') => faderNumber(label, PanBalanceSinkOptionId, counts, type)
 		const mixNumberOrLRSource = (label: string) => mixOrLROption(label, PanBalanceSourceOptionId, mixesAndLR)
@@ -237,6 +241,7 @@ export function panBalanceActions(
 		InputChannelSource = sourceNumber('Input channel', 'inputChannel')
 		GroupSource = sourceNumber('Group', 'group')
 		FXReturnSource = sourceNumber('FX return', 'fxReturn')
+		FXUltraReturnSource = sourceNumber('FX Ultra return', 'fxUltraReturn')
 		MixOrLRSource = mixNumberOrLRSource('Mix')
 
 		MatrixSink = sinkNumber('Matrix', 'matrix')
@@ -353,6 +358,35 @@ export function panBalanceActions(
 			},
 			optionsToMonitorForSubscribe: [PanBalanceSourceOptionId, PanBalanceSinkOptionId],
 		},
+		[PanBalanceActionId.FXUltraReturnPanBalanceInMixOrLR]: {
+			name: 'Pan/Bal FX Ultra return level to mix',
+			options: [FXUltraReturnSource, MixOrLRSink, PanLevelOption, ShowVarOption],
+			learn: ({ options }) => {
+				const nrpn = getPanBalanceNRPN(instance, model, ['fxUltraReturn', 'mix-or-lr'], options)
+				if (nrpn === null) {
+					return
+				}
+
+				return learnShowVar(instance, nrpn)
+			},
+			subscribe: ({ options }) => {
+				const nrpn = getPanBalanceNRPN(instance, model, ['fxUltraReturn', 'mix-or-lr'], options)
+				if (!nrpn) {
+					return
+				}
+
+				void mixer.sendCommands([mixer.getNRPNValue(nrpn)])
+			},
+			callback: async ({ options }) => {
+				const nrpn = getPanBalanceNRPN(instance, model, ['fxUltraReturn', 'mix-or-lr'], options)
+				if (!nrpn) {
+					return
+				}
+
+				setPanBalance(options, nrpn)
+			},
+			optionsToMonitorForSubscribe: [PanBalanceSourceOptionId, PanBalanceSinkOptionId],
+		},
 		[PanBalanceActionId.FXReturnPanBalanceInGroup]: {
 			name: 'Pan/Bal FX return level to group',
 			options: [
@@ -365,6 +399,23 @@ export function panBalanceActions(
 			],
 			callback: async () => {
 				instance.log('warn', 'The "Pan/Bal FX return level to group" operation is invalid.  Don\'t use this action!')
+			},
+		},
+		[PanBalanceActionId.FXUltraReturnPanBalanceInGroup]: {
+			name: 'Pan/Bal FX Ultra return level to group',
+			options: [
+				{
+					type: 'static-text',
+					id: 'invalid',
+					label: 'Invalid operation!',
+					value: 'FX Ultra returns can only be assigned to groups, not have their pan/balance set in them.',
+				},
+			],
+			callback: async () => {
+				instance.log(
+					'warn',
+					'The "Pan/Bal FX Ultra return level to group" operation is invalid.  Don\'t use this action!',
+				)
 			},
 		},
 		[PanBalanceActionId.MixOrLRPanBalanceInMatrix]: {
@@ -401,9 +452,9 @@ export function panBalanceActions(
 			name: 'Pan/Bal group level to matrix',
 			options: [GroupSource, MatrixSink, PanLevelOption, ShowVarOption],
 			learn: ({ options }) => {
-				const nrpn = getPanBalanceNRPN(instance, model, ['fxReturn', 'mix-or-lr'], options)
+				const nrpn = getPanBalanceNRPN(instance, model, ['group', 'matrix'], options)
 				if (nrpn === null) {
-					return
+					return undefined
 				}
 
 				return learnShowVar(instance, nrpn)
