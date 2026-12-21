@@ -4,27 +4,36 @@ import type { Model } from '../mixer/model.js'
 import { type NRPN, splitNRPN } from '../mixer/nrpn/nrpn.js'
 import { forEachOutputLevel } from '../mixer/nrpn/output.js'
 import { forEachSourceSinkNRPN } from '../mixer/nrpn/source-to-sink.js'
+import { forEachMute } from '../mixer/nrpn/mute.js'
 
 export function getVariables(model: Model): CompanionVariableDefinitions<SQVariables> {
 	const levelVariables: Record<`level_${number}.${number}`, { name: string }> = {}
+	const muteVariables: Record<`is_muted_${string}`, { name: string }> = {}
 
-	const addVariable = (nrpn: NRPN<'level'>, desc: string) => {
+	const addLevelVariable = (nrpn: NRPN<'level'>, desc: string) => {
 		const { MSB, LSB } = splitNRPN(nrpn)
 		levelVariables[`level_${MSB}.${LSB}`] = {
 			name: desc,
 		}
 	}
+	const addMutedVariable = (nrpn: NRPN<'mute'>, desc: string) => {
+		const { MSB, LSB } = splitNRPN(nrpn)
+		muteVariables[`is_muted_${MSB}.${LSB}`] = {
+			name: desc,
+		}
+	}
 
 	forEachSourceSinkNRPN(model, 'level', (nrpn, sourceDesc, sinkDesc) => {
-		addVariable(nrpn, `${sourceDesc} -> ${sinkDesc} Level`)
+		addLevelVariable(nrpn, `${sourceDesc} -> ${sinkDesc} Level`)
 	})
 
 	forEachOutputLevel(model, (nrpn, outputDesc) => {
-		addVariable(nrpn, `${outputDesc} Output Level`)
+		addLevelVariable(nrpn, `${outputDesc} Output Level`)
 	})
 
-	//mute input, LR, aux, group, matrix, dca, fx return, fx send, mute group
-
+	forEachMute(model, (nrpn, outputDesc) => {
+		addMutedVariable(nrpn, `${outputDesc} Muted`)
+	})
 	return {
 		[SceneRecalledTriggerId]: {
 			name: 'Scene - Scene Recalled Trigger',
@@ -34,5 +43,6 @@ export function getVariables(model: Model): CompanionVariableDefinitions<SQVaria
 		},
 
 		...levelVariables,
+		...muteVariables,
 	}
 }

@@ -20,4 +20,5 @@ export type SQVariables = {
 
 	[level: `level_${number}.${number}`]: Level
 	[panLevel: `pan_${number}.${number}`]: PanBalance
+	[mute: `is_muted_${number}.${number}`]: boolean
 }

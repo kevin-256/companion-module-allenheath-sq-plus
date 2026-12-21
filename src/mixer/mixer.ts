@@ -479,13 +479,19 @@ export class Mixer {
 		mixerChannelParser.on('mute', (nrpn: NRPN<'mute'>, vf: number) => {
 			verboseLog(`Mute received: ${prettyNRPN(nrpn)}, VF=${prettyByte(vf)}`)
 
-			// This always overwrites an existing status.  It'd be nice to check
-			// that, but it's not worth an unavoidable extra function call to do
-			// so.
 			const muted = vf === 0x01
 			this.#muteStatus.set(nrpn, muted)
 
 			const { MSB, LSB } = splitNRPN(nrpn)
+			const muteVariable = `is_muted_${MSB}.${LSB}` as `is_muted_${number}.${number}`
+
+			type assert_VariableAndValueAreCorrectlyTyped = Expect<Equal<SQVariables[typeof muteVariable], typeof muted>>
+
+			const variables: Partial<SQVariables> = {
+				[muteVariable]: muted,
+			} as unknown as Partial<SQVariables>
+
+			instance.setVariableValues(variables)
 			const CI: CallbackInfoType = CallbackInfo
 			instance.checkFeedbacks(CI.mute[`${MSB}:${LSB}`][0])
 		})
