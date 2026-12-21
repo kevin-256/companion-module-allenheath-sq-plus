@@ -53,13 +53,13 @@ export function calculateMuteNRPN(model: Model, inputOutputType: InputOutputType
 	return calculateNRPN(toNRPN(MuteParameterBase[inputOutputType]), n)
 }
 
-type ForEachMuteFunctor = (nrpn: NRPN<'mute'>) => void
+type ForEachMuteFunctor = (nrpn: NRPN<'mute'>, muteDesc: string) => void
 
 export function forEachMute(model: Model, f: ForEachMuteFunctor): void {
 	for (const [type, base] of Object.entries(MuteParameterBase)) {
 		const muteType = type as InputOutputType
 		model.forEach(muteType, (n) => {
-			return f(calculateNRPN(toNRPN(base), n))
+			return f(calculateNRPN(toNRPN(base), n), `${muteType} ${n + 1}`)
 		})
 	}
 }

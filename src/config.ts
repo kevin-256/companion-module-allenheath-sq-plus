@@ -487,3 +487,13 @@ export function canUpdateConfigWithoutRestarting(oldConfig: SQConfig, newConfig:
 	// Otherwise we can update options without restarting.
 	return true
 }
+
+/** Get Total matrix count exluding the one included in another stereo matrix */
+export function getTotalMatrixCount(config: SQConfig): number {
+	return (
+		SQModels[getModelId(config)].mtxCount -
+		(getIsMatrix1Stereo(config) ? 1 : 0) -
+		(getIsMatrix2Stereo(config) ? 1 : 0) -
+		(getIsMatrix3Stereo(config) ? 1 : 0)
+	)
+}
