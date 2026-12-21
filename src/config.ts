@@ -1,6 +1,6 @@
 import { Regex, type SomeCompanionConfigField } from '@companion-module/base'
 import { type FaderLaw, RetrieveStatusAtStartup } from './mixer/mixer.js'
-import { DefaultModel, getCommonCount, SQModels, type ModelId } from './mixer/models.js'
+import { DefaultModel, getCommonCount, type ModelId } from './mixer/models.js'
 import type { Branded } from './utils/brand.js'
 import { type OneIndexed, oneIndexedNumber, type ZeroIndexed, zeroIndexedNumber } from './utils/indexed.js'
 
@@ -66,10 +66,6 @@ export type SQConfig = {
 	 * startup.
 	 */
 	[RetrieveStatusOptionId]: string
-
-	isMatrix1Stereo: boolean
-	isMatrix2Stereo: boolean
-	isMatrix3Stereo: boolean
 
 	/**
 	 * Log a whole bunch of extra information about ongoing operation if verbose
@@ -176,33 +172,6 @@ export function getRetrieveStatusAtStartup(config: SQConfig): RetrieveStatusAtSt
 	}
 }
 
-const toIsMatrix1Stereo = Boolean
-
-/** Get the matrix 1 mode stereo/mono. */
-export function getIsMatrix1Stereo(config: SQConfig): boolean {
-	if (SQModels[getModelId(config)].mtxCount === 3) {
-		return true
-	}
-	const isMatrix1Stereo = Boolean(config.isMatrix1Stereo)
-	return isMatrix1Stereo !== false //Implicit default true
-}
-
-const toIsMatrix2Stereo = Boolean
-
-/** Get the matrix 2 mode stereo/mono. */
-export function getIsMatrix2Stereo(config: SQConfig): boolean {
-	const isMatrix2Stereo = Boolean(config.isMatrix2Stereo)
-	return isMatrix2Stereo !== false //Implicit default true
-}
-
-const toIsMatrix3Stereo = Boolean
-
-/** Get the matrix 3 mode stereo/mono. */
-export function getIsMatrix3Stereo(config: SQConfig): boolean {
-	const isMatrix3Stereo = Boolean(config.isMatrix3Stereo)
-	return isMatrix3Stereo !== false //Implicit default true
-}
-
 const toVerbose = Boolean
 
 /** Get whether verbose logging is enabled. */
@@ -220,9 +189,6 @@ export function validateConfig(config: RawConfig): asserts config is SQConfig {
 	config.talkbackChannel = toTalkbackChannel(config.talkbackChannel)
 	config.midiChannel = toMidiChannel(config.midiChannel)
 	config.retrieveStatusAtStartup = toRetrieveStatusAtStartup(config.retrieveStatusAtStartup)
-	config.isMatrix1Stereo = toIsMatrix1Stereo(config.isMatrix1Stereo)
-	config.isMatrix2Stereo = toIsMatrix2Stereo(config.isMatrix2Stereo)
-	config.isMatrix3Stereo = toIsMatrix3Stereo(config.isMatrix3Stereo)
 	config.verbose = toVerbose(config.verbose)
 }
 
@@ -377,27 +343,6 @@ export function GetConfigFields(): SomeCompanionConfigField[] {
 		},
 		{
 			type: 'checkbox',
-			id: 'isMatrix1Stereo',
-			label: 'Matrix 1 Stereo',
-			width: 4,
-			default: true,
-		},
-		{
-			type: 'checkbox',
-			id: 'isMatrix2Stereo',
-			label: 'Matrix 2 Stereo',
-			width: 4,
-			default: true,
-		},
-		{
-			type: 'checkbox',
-			id: 'isMatrix3Stereo',
-			label: 'Matrix 3 Stereo',
-			width: 4,
-			default: true,
-		},
-		{
-			type: 'checkbox',
 			id: 'verbose',
 			label: 'Enable Verbose Logging',
 			width: 12,
@@ -426,9 +371,6 @@ export function noConnectionConfig(): SQConfig {
 		talkbackChannel: 0,
 		midiChannel: oneIndexedNumber(1),
 		retrieveStatusAtStartup: RetrieveStatusAtStartup.Fully,
-		isMatrix1Stereo: true,
-		isMatrix2Stereo: true,
-		isMatrix3Stereo: true,
 		verbose: false,
 	}
 }
@@ -468,14 +410,6 @@ export function canUpdateConfigWithoutRestarting(oldConfig: SQConfig, newConfig:
 		return false
 	}
 
-	if (
-		oldConfig.isMatrix1Stereo !== newConfig.isMatrix1Stereo ||
-		oldConfig.isMatrix2Stereo !== newConfig.isMatrix2Stereo ||
-		oldConfig.isMatrix3Stereo !== newConfig.isMatrix3Stereo
-	) {
-		return false
-	}
-
 	// Once the mixer connection is started up, a change in status retrieval
 	// option is irrelevant, so don't restart for such change.
 
@@ -486,14 +420,4 @@ export function canUpdateConfigWithoutRestarting(oldConfig: SQConfig, newConfig:
 
 	// Otherwise we can update options without restarting.
 	return true
-}
-
-/** Get Total matrix count exluding the one included in another stereo matrix */
-export function getTotalMatrixCount(config: SQConfig): number {
-	return (
-		SQModels[getModelId(config)].mtxCount -
-		(getIsMatrix1Stereo(config) ? 1 : 0) -
-		(getIsMatrix2Stereo(config) ? 1 : 0) -
-		(getIsMatrix3Stereo(config) ? 1 : 0)
-	)
 }
