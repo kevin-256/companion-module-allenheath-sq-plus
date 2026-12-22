@@ -1320,6 +1320,11 @@ export class Mixer {
 		void this.sendCommands([command])
 	}
 
+	sendMMC(action: ZeroIndexed): void {
+		const command = [0xf0, 0x7f, 0x7f, 0x06, action, 0xf7]
+		void this.sendCommands([command])
+	}
+
 	/**
 	 * Return an NRPN data entry sequence:
 	 *

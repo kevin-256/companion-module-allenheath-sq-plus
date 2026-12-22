@@ -11,6 +11,7 @@ import { outputPanBalanceActions } from './output/pan-balance.js'
 import { panBalanceActions } from './pan-balance.js'
 import { sceneActions } from './scene.js'
 import { softKeyActions } from './softkey.js'
+import { mmcActions } from './mmc.js'
 
 /**
  * Get all action definitions exposed by this module.
@@ -43,6 +44,7 @@ export function getActions(
 			return rotaryActions
 		})(),
 		...softKeyActions(instance, mixer),
+		...mmcActions(mixer),
 		...assignActions(instance, mixer, choices),
 		...levelActions(instance, mixer, mixesAndLR),
 		...panBalanceActions(instance, mixer, mixesAndLR),
