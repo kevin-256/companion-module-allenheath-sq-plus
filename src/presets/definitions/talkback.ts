@@ -93,7 +93,7 @@ export function talkbackPresets(talkbackChannel: ZeroIndexed): CompanionPresetDe
 			type: 'simple',
 			name: `Talk to Mix`,
 			style: {
-				text: `Talk to $(local:${TalkbackPresetMixLocalVariableId})`,
+				text: `Talk to Aux$(local:${TalkbackPresetMixLocalVariableId})`,
 				size: 'auto',
 				color: White,
 				bgcolor: Black,

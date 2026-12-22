@@ -1,3 +1,10 @@
+export const ScenePresetId = {
+	Next: 'scene-next',
+	Previous: 'scene-previous',
+	Recall: 'scene-recall',
+	Current: 'scene-current',
+} as const
+
 export const MuteInputChannelPresetId = 'mute-input-channel-preset'
 export const MuteLRPresetId = 'mute-lr-preset'
 export const MuteMixPresetId = 'mute-mix-preset'

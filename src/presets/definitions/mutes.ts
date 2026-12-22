@@ -145,7 +145,7 @@ export function mutePresets(): CompanionPresetDefinitions<SQManifest> {
 		[MuteInputChannelPresetId]: createNumberedSignalMutePreset('Input Channel', 'mute_input'),
 		[MuteMixPresetId]: createNumberedSignalMutePreset('Mix', 'mute_aux'),
 		[MuteGroupPresetId]: createNumberedSignalMutePreset('Group', 'mute_group'),
-		[MuteMatrixPresetId]: createNumberedSignalMutePreset('Matrix', 'mute_group'),
+		[MuteMatrixPresetId]: createNumberedSignalMutePreset('Matrix', 'mute_matrix'),
 		[MuteFXSendPresetId]: createNumberedSignalMutePreset('FX Send', 'mute_fx_send'),
 		[MuteFXUltraSendPresetId]: createNumberedSignalMutePreset('FX Ultra Send', 'mute_fx_ultra_send'),
 		[MuteFXReturnPresetId]: createNumberedSignalMutePreset('FX Return', 'mute_fx_return'),
