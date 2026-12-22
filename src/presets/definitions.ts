@@ -7,9 +7,11 @@ import type { sqInstance } from '../instance.js'
 import type { SQManifest } from '../manifest.js'
 import type { Model } from '../mixer/model.js'
 import { scenePresets } from './definitions/scene.js'
+import { mmcPresets } from './definitions/mmc.js'
 
 export function getPresetDefinitions(instance: sqInstance, model: Model): CompanionPresetDefinitions<SQManifest> {
 	return {
+		...mmcPresets(),
 		...scenePresets(),
 		...mutePresets(),
 		...muteWithLevelPresets(model),

@@ -1,29 +1,9 @@
 import type { CompanionActionDefinitions } from '@companion-module/base'
 import type { ZeroIndexed } from '../utils/indexed.js'
 import type { Mixer } from '../mixer/mixer.js'
+import { MMCActionId, type MMCActions, MMCActionsList, MMCActionsOptionId } from './schemas/mmc.js'
 
-export const MMCActionId = {
-	Action: 'mmcAction',
-} as const
-
-export const MMCActionsList = {
-	Stop: 0x01,
-	Play: 0x02,
-	DeferredPlay: 0x03,
-	FastForward: 0x04,
-	Rewind: 0x05,
-	RecordStrobe: 0x06,
-	RecordExit: 0x07,
-	RecordPause: 0x08,
-	Pause: 0x09,
-	Eject: 0x0a,
-	Chase: 0x0b,
-	MMCReset: 0x0d,
-} as const
-
-export type MMCActions = (typeof MMCActionsList)[keyof typeof MMCActionsList]
-
-export function mmcActions(mixer: Mixer): CompanionActionDefinitions {
+export function mmcActions(mixer: Mixer): CompanionActionDefinitions<MMCActions> {
 	return {
 		[MMCActionId.Action]: {
 			name: 'Execute MMC Action',
@@ -31,7 +11,7 @@ export function mmcActions(mixer: Mixer): CompanionActionDefinitions {
 				{
 					type: 'dropdown' as const,
 					label: 'Action',
-					id: 'action',
+					id: MMCActionsOptionId,
 					default: MMCActionsList.Play,
 					choices: [
 						{ id: MMCActionsList.Stop, label: 'Stop' },
@@ -51,7 +31,7 @@ export function mmcActions(mixer: Mixer): CompanionActionDefinitions {
 				},
 			],
 			callback: async ({ options }) => {
-				mixer.sendMMC(Number(options.action) as ZeroIndexed)
+				mixer.sendMMC(Number(options[MMCActionsOptionId]) as ZeroIndexed)
 			},
 		},
 	}

@@ -44,12 +44,12 @@ export function getActions(
 			return rotaryActions
 		})(),
 		...softKeyActions(instance, mixer),
-		...mmcActions(mixer),
 		...assignActions(instance, mixer, choices),
 		...levelActions(instance, mixer, mixesAndLR),
 		...panBalanceActions(instance, mixer, mixesAndLR),
 		...outputLevelActions(instance, mixer),
 		...outputPanBalanceActions(instance, mixer),
 		...sceneActions(instance, mixer),
+		...mmcActions(mixer),
 	}
 }

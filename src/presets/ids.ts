@@ -5,6 +5,21 @@ export const ScenePresetId = {
 	Current: 'scene-current',
 } as const
 
+export const MMCPresetId = {
+	Stop: 'stop',
+	Play: 'play',
+	DeferredPlay: 'deferred-play',
+	FastForward: 'fast-forward',
+	Rewind: 'rewind',
+	RecordStrobe: 'record-strobe',
+	RecordExit: 'record-exit',
+	RecordPause: 'record-pause',
+	Pause: 'pause',
+	Eject: 'eject',
+	Chase: 'chase',
+	MMCReset: 'mmc-reset',
+} as const
+
 export const MuteInputChannelPresetId = 'mute-input-channel-preset'
 export const MuteLRPresetId = 'mute-lr-preset'
 export const MuteMixPresetId = 'mute-mix-preset'
